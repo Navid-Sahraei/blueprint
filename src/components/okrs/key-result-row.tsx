@@ -46,7 +46,7 @@ export function KeyResultRow({
   }
 
   return (
-    <li className="border border-border bg-background p-4">
+    <li className="rounded-md bg-field p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-medium">{kr.kr_text}</p>
         <p className="measure text-xs text-dimension">

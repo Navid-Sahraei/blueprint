@@ -41,7 +41,7 @@ export function YearCalendar({
               "border p-3",
               inMonth.length > 0
                 ? "border-border bg-background"
-                : "border-dashed border-border/60",
+                : "border-transparent bg-field-deep/50",
             )}
           >
             <p className="label-technical">{label}</p>

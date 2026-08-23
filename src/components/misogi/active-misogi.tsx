@@ -67,7 +67,7 @@ function DebriefForm({
       }}
     >
       <div>
-        <h3 className="font-mono text-xl font-semibold text-primary">
+        <h3 className="display-sm text-xl text-ink">
           {copy.heading}
         </h3>
         <p className="mt-1 max-w-xl text-sm text-muted-foreground">
@@ -151,7 +151,7 @@ export function ActiveMisogi({
   );
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="label-technical">Committed · {misogi.category}</p>
         {days !== null && (
@@ -160,7 +160,7 @@ export function ActiveMisogi({
           </p>
         )}
       </div>
-      <h2 className="mt-2 font-mono text-2xl font-semibold text-primary">
+      <h2 className="mt-2 display-sm text-2xl text-ink">
         {misogi.title}
       </h2>
       <p className="measure mt-1 text-xs text-dimension">

@@ -85,7 +85,7 @@ export function ValuesCompass() {
         <p className="measure text-xs text-dimension">LOADING…</p>
       ) : hasCompass && !draft ? (
         /* Saved compass */
-        <section className="corner-marks border border-border bg-card p-6">
+        <section className="slab p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <p className="label-technical">Your compass</p>
             <p className="measure text-xs text-dimension">
@@ -101,7 +101,7 @@ export function ValuesCompass() {
                   {String(v.rank).padStart(2, "0")}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-mono text-lg font-semibold uppercase tracking-wide text-primary">
+                  <h2 className="display-sm text-lg uppercase text-ink">
                     {v.value_name}
                   </h2>
                   {editing ? (

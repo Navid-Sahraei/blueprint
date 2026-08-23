@@ -17,59 +17,70 @@ export default function MethodsPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-          <p className="label-technical mb-4">Methods &amp; sources</p>
-          <h1 className="font-mono text-3xl font-semibold text-primary sm:text-4xl">
-            Eleven methods. Every one shows its work.
-          </h1>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
-            Blueprint separates two kinds of grounding and labels them
-            honestly: peer-reviewed research, cited by author, year, and
-            journal — and practitioner frameworks from named books, which are
-            valuable but are not studies. Where popular claims outrun the
-            evidence, the method page says so.
-          </p>
+        <div className="blueprint-grid">
+          <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pt-16">
+            <p className="label-technical mb-5">Methods &amp; sources</p>
+            <h1 className="display max-w-[15ch] text-[clamp(2.25rem,6vw,4.25rem)] text-ink">
+              Eleven methods. Every one shows its work.
+            </h1>
+            <p className="prose-serif mt-6 max-w-2xl text-[1.0625rem] text-moss">
+              Blueprint separates two kinds of grounding and labels them
+              honestly: peer-reviewed research, cited by author, year, and
+              journal — and practitioner frameworks from named books, which are
+              valuable but are not studies. Where popular claims outrun the
+              evidence, the method page says so.
+            </p>
+          </div>
+        </div>
 
-          <div className="mt-14 space-y-14">
-            {LAYERS.map((layer) => (
-              <section key={layer.id}>
-                <div className="flex items-baseline gap-3 border-b border-border pb-3">
-                  <span className="measure text-xs text-dimension">
-                    LAYER {String(layer.id).padStart(2, "0")}
-                  </span>
-                  <h2 className="font-mono text-xl font-semibold text-primary">
-                    {layer.name}
-                  </h2>
-                  <span className="hidden text-sm text-muted-foreground sm:inline">
+        <div className="mx-auto max-w-6xl space-y-4 px-4 pb-8 sm:px-6">
+          {LAYERS.map((layer) => (
+            <section key={layer.id} className="slab p-6 sm:p-7">
+              <div className="flex items-start gap-4 sm:gap-5">
+                <span
+                  aria-hidden
+                  className="stack-numeral shrink-0 text-[2.875rem] text-field-deep"
+                >
+                  {String(layer.id).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <h2 className="display-sm text-xl text-ink">{layer.name}</h2>
+                  <p className="prose-serif mt-1 text-[0.9375rem] text-moss">
                     {layer.question}
-                  </span>
+                  </p>
                 </div>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {methodsByLayer(layer.id).map((method) => (
+              </div>
+
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {methodsByLayer(layer.id).map((method) => (
+                  <li key={method.slug}>
                     <Link
-                      key={method.slug}
                       href={`/methods/${method.slug}`}
-                      className="corner-marks group block border border-border bg-card p-5 transition-colors hover:border-primary"
+                      className="flex h-full flex-col rounded-md bg-field p-4 transition-colors hover:bg-field-deep"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-medium text-foreground group-hover:text-primary">
+                      <span className="flex items-start justify-between gap-2">
+                        <span className="font-semibold leading-snug text-ink">
                           {method.name}
-                        </h3>
-                        {method.freeTier && <Badge variant="outline">Free</Badge>}
-                      </div>
-                      <p className="mt-2 text-sm text-muted-foreground">
+                        </span>
+                        {method.freeTier && (
+                          <Badge variant="accent" className="mt-0.5 shrink-0">
+                            Free
+                          </Badge>
+                        )}
+                      </span>
+                      <span className="mt-1.5 text-sm leading-snug text-moss">
                         {method.tagline}
-                      </p>
-                      <p className="measure mt-4 text-xs text-dimension">
+                      </span>
+                      <span className="measure mt-auto pt-4 text-xs text-moss-faint">
                         {method.sources.length} source
                         {method.sources.length === 1 ? "" : "s"} cited
-                      </p>
+                      </span>
                     </Link>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </main>
       <SiteFooter />

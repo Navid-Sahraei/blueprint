@@ -55,7 +55,7 @@ function DayColumn({
           const isRunning = running?.id === s.id;
           const stoppedMinutes = pending[s.id];
           return (
-            <div key={s.id} className="border border-border bg-background p-2.5">
+            <div key={s.id} className="rounded-md bg-field p-2.5">
               <p className="text-sm font-medium">{s.task_description}</p>
               <p className="measure mt-0.5 text-[10px] text-dimension">
                 {s.start_time ? `${s.start_time} · ` : ""}
@@ -174,7 +174,7 @@ export function WeekPlanner({
   return (
     <div className="space-y-5">
       <form
-        className="corner-marks grid gap-3 border border-border bg-card p-5 sm:grid-cols-[9rem_1fr_8rem_8rem_auto]"
+        className="slab grid gap-3 p-5 sm:grid-cols-[9rem_1fr_8rem_8rem_auto]"
         onSubmit={(e) => {
           e.preventDefault();
           if (!task.trim()) return;

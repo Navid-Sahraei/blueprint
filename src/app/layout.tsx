@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
+// One grotesque with a width axis (62–125%) carries display and interface;
+// the serif carries long-form method prose and citations.
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/source-serif-4";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Blueprint — design your year like a structure",
+    default: "Blueprint — a year built to hold",
     template: "%s · Blueprint",
   },
   description:
-    "An interactive annual planning system built from ten evidence-based methods across five layers — values, goals, bold moves, execution, and review. Every method cites its sources.",
+    "An annual planning system built from eleven evidence-based methods across five layers — direction, big moves, execution, mastery, and the learning loop. Every method cites its sources.",
 };
 
 export default function RootLayout({

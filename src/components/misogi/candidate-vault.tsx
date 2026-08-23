@@ -92,7 +92,7 @@ export function CandidateVault({
   }
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="label-technical">Candidate vault · {vault.length}</h2>
         {!formOpen && (
@@ -183,13 +183,13 @@ export function CandidateVault({
             </p>
           )}
           {vault.length === 0 ? (
-            <p className="measure border border-dashed border-border px-4 py-8 text-center text-xs text-dimension">
+            <p className="measure rounded-lg bg-field-deep/60 px-4 py-8 text-center text-xs text-dimension">
               THE VAULT IS EMPTY — ADD THE IDEA YOU KEEP NOT SAYING OUT LOUD
             </p>
           ) : (
             <ul className="space-y-3">
               {vault.map((c) => (
-                <li key={c.id} className="border border-border bg-background p-4">
+                <li key={c.id} className="rounded-md bg-field p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <p className="font-medium">{c.title}</p>
                     {c.fifty_percent_check && (

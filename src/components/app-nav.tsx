@@ -28,7 +28,7 @@ export function AppNav() {
   return (
     <nav
       aria-label="Modules"
-      className="no-scrollbar -mx-1 flex flex-1 items-center gap-1 overflow-x-auto px-1 text-sm"
+      className="no-scrollbar -mx-1 flex flex-1 items-center gap-1 overflow-x-auto px-1 py-1 text-sm"
     >
       {LINKS.map((link) => {
         const active =
@@ -39,10 +39,10 @@ export function AppNav() {
             href={link.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "shrink-0 border-b-2 px-2 py-1.5 transition-colors",
+              "shrink-0 rounded-full px-3 py-1.5 transition-colors",
               active
-                ? "border-primary font-medium text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground",
+                ? "bg-bedrock font-medium text-[#f2f4ef]"
+                : "text-moss hover:bg-secondary hover:text-ink",
             )}
           >
             {link.label}

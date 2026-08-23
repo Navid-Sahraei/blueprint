@@ -76,7 +76,7 @@ export function DeepWorkModule() {
               Six weeks, so a slipping trend shows up before it becomes a
               slipping quarter.
             </p>
-            <div className="mt-5 border border-border bg-card p-5">
+            <div className="mt-5 rounded-lg bg-card p-5">
               <WeeklyTrend sessions={sessions} />
             </div>
           </section>

@@ -24,7 +24,7 @@ function PipelineCard({
   onDelete: (habit: Habit) => void;
 }) {
   return (
-    <div className="border border-border bg-background p-4">
+    <div className="rounded-md bg-field p-4">
       <p className="font-medium">{habit.title}</p>
       {habit.tiny_version && (
         <p className="mt-1 text-xs text-muted-foreground">
@@ -96,7 +96,7 @@ export function PipelineBoard({
           .filter((h) => h.status === col.status)
           .sort((a, b) => a.created_at.localeCompare(b.created_at));
         return (
-          <div key={col.status} className="border border-border bg-card">
+          <div key={col.status} className="rounded-lg bg-card">
             <div className="flex items-baseline justify-between border-b border-border px-4 py-2">
               <span className="label-technical">{col.label}</span>
               <span className="measure text-xs text-dimension">

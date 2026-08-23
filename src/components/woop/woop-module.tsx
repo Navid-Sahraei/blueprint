@@ -66,7 +66,7 @@ export function WoopModule() {
               onSave={() => saveEntry(draft)}
             />
           ) : (
-            <section className="border border-dashed border-border p-6">
+            <section className="slab p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="label-technical">
@@ -94,7 +94,7 @@ export function WoopModule() {
                 {entries.map((entry) => (
                   <li
                     key={entry.id}
-                    className="corner-marks flex flex-col border border-border bg-card p-5"
+                    className="slab flex flex-col p-5"
                   >
                     <div className="flex items-baseline justify-between gap-2">
                       <h3 className="font-medium">{entry.wish}</h3>

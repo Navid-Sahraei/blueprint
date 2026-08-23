@@ -27,19 +27,19 @@ export function DashboardBody() {
   }, [data]);
 
   if (!data.ready) {
-    return <p className="measure text-xs text-dimension">LOADING…</p>;
+    return <p className="label-technical">Loading your year…</p>;
   }
 
   if (active.length === 0) {
     return (
-      <div className="corner-marks border border-dashed border-border p-8 text-center">
-        <p className="label-technical">No modules active yet</p>
-        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-          Pick your stack below — activate as many or as few methods as you
-          want. You can always add more later.
+      <div>
+        <h2 className="label-technical">No modules active yet</h2>
+        <p className="prose-serif mt-2 max-w-lg text-[0.9375rem] text-moss">
+          Pick your stack — activate as many or as few methods as you want.
+          You can always add more later.
         </p>
-        <div className="mt-8 text-left">
-          <NotYetActiveBand methods={inactive} />
+        <div className="mt-6">
+          <NotYetActiveBand methods={inactive} showHeading={false} />
         </div>
       </div>
     );
@@ -47,7 +47,7 @@ export function DashboardBody() {
 
   return (
     <div className="space-y-10">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button
           size="sm"
           variant="ghost"

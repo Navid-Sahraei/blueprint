@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
 /**
- * Shared module header: layer label, draft-in title (the design brief's
- * signature entrance), right-aligned measurement line, intro paragraph.
+ * Shared module header: layer label, settling title, right-aligned
+ * measurement line, intro paragraph.
  */
 export function ModuleHeader({
   layer,
@@ -19,13 +19,15 @@ export function ModuleHeader({
     <header>
       <p className="label-technical mb-2">{layer}</p>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="draft-in font-mono text-3xl font-semibold text-primary">
+        <h1 className="display draft-in text-[clamp(1.875rem,4vw,2.75rem)] text-ink">
           {title}
         </h1>
-        {meta && <p className="measure text-xs text-dimension">{meta}</p>}
+        {meta && <p className="measure text-sm text-moss">{meta}</p>}
       </div>
       {children && (
-        <p className="mt-3 max-w-2xl text-muted-foreground">{children}</p>
+        <p className="prose-serif mt-3 max-w-2xl text-[1rem] text-moss">
+          {children}
+        </p>
       )}
     </header>
   );

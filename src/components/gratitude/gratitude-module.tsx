@@ -82,7 +82,7 @@ export function GratitudeModule() {
         <p className="measure text-xs text-dimension">LOADING…</p>
       ) : (
         <>
-          <section className="corner-marks border border-border bg-card p-6">
+          <section className="slab p-6">
             <p className="label-technical">Week of {weekOf}</p>
             <WeekForm
               key={current?.id ?? "new"}

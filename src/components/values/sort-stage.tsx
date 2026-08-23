@@ -34,7 +34,7 @@ export function SortStage({
   }
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="label-technical">Sort the deck</p>
         <p className="measure text-xs text-dimension">
@@ -49,8 +49,8 @@ export function SortStage({
 
       {card ? (
         <div className="mx-auto mt-8 max-w-md">
-          <div className="corner-marks border border-border bg-background px-6 py-10 text-center">
-            <h2 className="font-mono text-2xl font-semibold uppercase tracking-wide text-primary">
+          <div className="rounded-lg bg-field px-6 py-10 text-center">
+            <h2 className="display-sm text-2xl uppercase text-ink">
               {card.name}
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">{card.gloss}</p>

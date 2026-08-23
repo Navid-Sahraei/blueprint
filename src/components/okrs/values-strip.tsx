@@ -20,7 +20,7 @@ export function ValuesStrip() {
   if (values === null) return null;
 
   return (
-    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border border-border bg-card px-4 py-2.5">
+    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-lg bg-card px-4 py-2.5">
       <span className="label-technical">Compass</span>
       {values.length === 0 ? (
         <span className="text-xs text-muted-foreground">

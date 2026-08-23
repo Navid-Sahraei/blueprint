@@ -19,7 +19,7 @@ export function DefineStage({
   );
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <p className="label-technical">One sentence each</p>
       <p className="mt-2 max-w-xl text-sm text-muted-foreground">
         For each value: how should it show up this year, concretely? A value

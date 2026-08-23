@@ -22,7 +22,7 @@ export function SkillPicker({
   const [feedback, setFeedback] = useState("");
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <p className="label-technical">
         {hasHistory ? "Choose your next skill" : "Choose one skill"}
       </p>

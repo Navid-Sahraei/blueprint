@@ -273,21 +273,19 @@ export function OkrPlanner() {
                     type="button"
                     onClick={() => setQuarter(label)}
                     className={cn(
-                      "border bg-card p-3 text-left transition-colors",
+                      "rounded-md p-3 text-left transition-colors",
                       label === quarter
-                        ? "border-primary"
-                        : "border-border hover:border-primary",
+                        ? "bg-bedrock text-primary-foreground"
+                        : "bg-card hover:bg-field-deep",
                     )}
                   >
                     <span className="flex items-baseline justify-between gap-2">
-                      <span className="measure text-xs text-dimension">
-                        Q{q}
-                      </span>
-                      <span className="measure text-xs text-dimension">
+                      <span className="measure text-xs opacity-70">Q{q}</span>
+                      <span className="measure text-xs opacity-70">
                         {objPct !== null ? `${objPct}%` : "—"}
                       </span>
                     </span>
-                    <span className="mt-1 line-clamp-2 block min-h-8 text-xs text-muted-foreground">
+                    <span className="mt-1 line-clamp-2 block min-h-8 text-xs opacity-80">
                       {obj ? obj.objective_text : "No objective"}
                     </span>
                   </button>
@@ -298,7 +296,7 @@ export function OkrPlanner() {
 
           {/* Quarter panel */}
           {objective ? (
-            <section className="corner-marks border border-border bg-card p-6">
+            <section className="slab p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <Button
@@ -337,7 +335,7 @@ export function OkrPlanner() {
                 />
               ) : (
                 <>
-                  <h2 className="mt-2 font-mono text-2xl font-semibold text-primary">
+                  <h2 className="mt-2 display-sm text-2xl text-ink">
                     {objective.objective_text}
                   </h2>
                   <div
@@ -431,7 +429,7 @@ export function OkrPlanner() {
               </div>
             </section>
           ) : (
-            <section className="border border-dashed border-border p-6">
+            <section className="slab p-6">
               <div className="flex items-center gap-3">
                 <Button
                   size="sm"

@@ -1,47 +1,62 @@
 @import "tailwindcss";
 
 /*
-  Blueprint design tokens — see docs/design-brief.md.
-  Identity: architectural drafting. Navy ink on paper, mono for measurements,
-  one technical-orange accent used only for actions and progress.
+  Blueprint v3 design tokens — identity: LOAD-BEARING.
+
+  v1/v2 drew an architectural blueprint: hairlines, graph paper, mono
+  annotations, square corners. It described the product's name instead of
+  the product's claim.
+
+  The claim is that the structure holds under a year's weight. So v3 stops
+  drawing lines and starts placing mass: heavy slabs on coloured ground,
+  separated by space rather than borders, stacked footing-upward. Colour is
+  lichen (ground), spruce (mass), and one hi-vis marking yellow reserved for
+  the thing you are meant to act on right now.
 */
 :root {
   /* Core palette */
-  --blueprint: #1b3a5c; /* structural navy — headers, primary surfaces */
-  --blueprint-deep: #122a45; /* hover / pressed navy */
-  --paper: #f7f5f0; /* page background */
-  --paper-raised: #fffdf9; /* cards sitting on paper */
-  --graphite: #2e2e2e; /* body text */
-  --graphite-soft: #5c5a55; /* secondary text */
-  --accent: #c4551a; /* technical-drawing orange — CTAs, progress only */
-  --accent-deep: #a84512;
+  --field: #c9d3bf; /* pale lichen — page ground */
+  --field-deep: #b6c2ab; /* ground, one step down (wells, tracks) */
+  --slab: #fcfcfa; /* raised mass — cards, panels */
+  --bedrock: #18231b; /* deep spruce — heavy mass, primary fills */
+  --bedrock-lift: #24352a; /* bedrock hover */
+  --ink: #101409; /* near-black type, green cast */
+  /* Secondary type is set dark enough to clear 4.5:1 on the *ground*, not
+     just on slabs — the hero's argument is set on bare ground. */
+  --moss: #4a5645;
+  --moss-faint: #6d7868; /* tertiary type, placeholders */
 
-  /* Drafting lines */
-  --grid-line: rgba(27, 58, 92, 0.07); /* blueprint-grid background */
-  --hairline: rgba(27, 58, 92, 0.18); /* borders, corner brackets */
-  --dimension: rgba(27, 58, 92, 0.45); /* dimension-style annotations */
+  /* The one accent. Hi-vis marking yellow: only ever a FILL beneath
+     near-black type, or a solid position marker. Never type on light. */
+  --hivis: #edc42b;
+  --hivis-deep: #d9b11c;
+
+  --brick: #8e3b2b; /* the single alarm colour */
+
+  /* Structural */
+  --hairline: rgba(24, 35, 27, 0.14); /* used only where a real division exists */
 
   /* Semantic (shadcn-compatible) */
-  --background: var(--paper);
-  --foreground: var(--graphite);
-  --card: var(--paper-raised);
-  --card-foreground: var(--graphite);
-  --popover: var(--paper-raised);
-  --popover-foreground: var(--graphite);
-  --primary: var(--blueprint);
-  --primary-foreground: var(--paper);
-  --secondary: rgba(27, 58, 92, 0.08);
-  --secondary-foreground: var(--blueprint);
-  --muted: rgba(27, 58, 92, 0.06);
-  --muted-foreground: var(--graphite-soft);
-  --accent-token: var(--accent);
-  --accent-foreground: #ffffff;
-  --destructive: #b23a2f;
-  --destructive-foreground: #ffffff;
+  --background: var(--field);
+  --foreground: var(--ink);
+  --card: var(--slab);
+  --card-foreground: var(--ink);
+  --popover: var(--slab);
+  --popover-foreground: var(--ink);
+  --primary: var(--bedrock);
+  --primary-foreground: #f2f4ef;
+  --secondary: rgba(24, 35, 27, 0.07);
+  --secondary-foreground: var(--bedrock);
+  --muted: rgba(24, 35, 27, 0.05);
+  --muted-foreground: var(--moss);
+  --accent-token: var(--hivis);
+  --accent-foreground: var(--ink);
+  --destructive: var(--brick);
+  --destructive-foreground: #fbf6f4;
   --border: var(--hairline);
-  --input: var(--hairline);
-  --ring: var(--blueprint);
-  --radius: 0.25rem; /* drafting is square-cornered; keep radii tight */
+  --input: rgba(24, 35, 27, 0.2);
+  --ring: var(--bedrock);
+  --radius: 1rem;
 }
 
 @theme inline {
@@ -64,119 +79,197 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-blueprint: var(--blueprint);
-  --color-blueprint-deep: var(--blueprint-deep);
-  --color-paper: var(--paper);
-  --color-paper-raised: var(--paper-raised);
-  --color-graphite: var(--graphite);
-  --color-dimension: var(--dimension);
 
-  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --color-field: var(--field);
+  --color-field-deep: var(--field-deep);
+  --color-slab: var(--slab);
+  --color-bedrock: var(--bedrock);
+  --color-bedrock-lift: var(--bedrock-lift);
+  --color-ink: var(--ink);
+  --color-moss: var(--moss);
+  --color-moss-faint: var(--moss-faint);
+  --color-hivis: var(--hivis);
+  --color-hivis-deep: var(--hivis-deep);
 
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
+  /* v2 aliases kept so module code that still asks for them stays coherent */
+  --color-blueprint: var(--bedrock);
+  --color-blueprint-deep: var(--bedrock-lift);
+  --color-paper: var(--field);
+  --color-paper-raised: var(--slab);
+  --color-graphite: var(--ink);
+  --color-dimension: var(--moss-faint);
+
+  /* One grotesque with a width axis carries the whole interface; the serif
+     carries the argument (method prose, citations). No mono anywhere — that
+     was v2's tell. */
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "Archivo Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.375rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Labels, numerals, and dates read as measurements — always mono. */
-.measure {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
+/* ---------- Type roles ---------- */
+
+/* Display: heavy and expanded. Mass, not annotation. Headings only. */
+.display {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
 }
 
+.display-sm {
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* The argument: long-form method copy, citations, quotes. */
+.prose-serif {
+  font-family: var(--font-serif);
+  line-height: 1.65;
+}
+
+/* Small caps-style eyebrow. Was mono in v2; now a compact heavy grotesque. */
 .label-technical {
-  font-family: var(--font-mono);
+  font-stretch: 88%;
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--dimension);
+  color: var(--moss);
 }
 
-/* Blueprint-grid surface (dashboard, hero). Two grids: fine + coarse. */
-.blueprint-grid {
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(rgba(27, 58, 92, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(27, 58, 92, 0.045) 1px, transparent 1px);
-  background-size:
-    120px 120px,
-    120px 120px,
-    24px 24px,
-    24px 24px;
+/* Numbers and dates. Aligned figures, no letterspaced-mono affectation. */
+.measure {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
-/* Corner brackets on module cards, like registration marks on a drawing. */
+/* ---------- Surfaces ---------- */
+
+/* A slab: raised mass. No border, no shadow — the ground colour does the
+   separating. This is the app's fundamental object. */
+.slab {
+  background: var(--slab);
+  border-radius: var(--radius);
+}
+
+/* Heavy mass — inverted surface. Sets its own focus ring. */
+.mass {
+  background: var(--bedrock);
+  color: #f2f4ef;
+  border-radius: var(--radius);
+}
+.mass :focus-visible {
+  outline-color: var(--hivis);
+}
+
+/* v2 held these; redefined so every module inherits v3 without edits. */
+
+/* Corner registration marks are gone — slabs read cleaner without them. */
 .corner-marks {
   position: relative;
 }
-.corner-marks::before,
-.corner-marks::after {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--dimension);
-  border-style: solid;
-  pointer-events: none;
-}
-.corner-marks::before {
-  top: -1px;
-  left: -1px;
-  border-width: 1.5px 0 0 1.5px;
-}
-.corner-marks::after {
-  bottom: -1px;
-  right: -1px;
-  border-width: 0 1.5px 1.5px 0;
+
+/* Graph paper is gone. A faint stratum wash gives depth instead. */
+.blueprint-grid {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(252, 252, 250, 0.5),
+    rgba(252, 252, 250, 0) 320px
+  );
 }
 
-/* Draft-line entrance: elements appear as if being drawn. Onboarding only. */
-@keyframes draft-in {
+/* ---------- The signature: the stack ---------- */
+
+/*
+  Five layers, stacked footing-upward. Each step up is inset, so the
+  silhouette reads as something bearing load. The numeral is cut into the
+  slab as mass, not printed as a label.
+*/
+.stack-step {
+  border-radius: var(--radius);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+.stack-numeral {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ground track behind any filled bar. */
+.track {
+  background: var(--field-deep);
+}
+
+/* ---------- Motion ---------- */
+
+/* Mass settles. Bottom-up, because that is the order it would be built in. */
+@keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(4px);
-    clip-path: inset(0 100% 0 0);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    clip-path: inset(0 0 0 0);
   }
 }
-.draft-in {
-  animation: draft-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.settle {
+  animation: settle 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Route cross-fade — content arrives quietly on navigation. */
+/* v2 name kept — modules call it on their h1. Now a quiet settle. */
+.draft-in {
+  animation: settle 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes route-fade {
   from {
     opacity: 0;
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 .route-fade {
-  animation: route-fade 240ms ease-out both;
+  animation: route-fade 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .settle,
   .draft-in,
   .route-fade {
     animation: none;
   }
+  .stack-step {
+    transition: none;
+  }
 }
 
-/* Horizontal-scroll nav without a visible scrollbar. */
+/* ---------- Details ---------- */
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -185,14 +278,22 @@ body {
 }
 
 input[type="range"] {
-  accent-color: var(--accent);
+  accent-color: var(--bedrock);
 }
 
 ::selection {
-  background: rgba(27, 58, 92, 0.18);
+  background: var(--hivis);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--blueprint);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
+  /* `transition-colors` animates outline-color too, so without this the ring
+     fades in from the element's text colour. A focus ring should be instant. */
+  transition-duration: 0s;
+}
+
+::placeholder {
+  color: var(--moss-faint);
 }

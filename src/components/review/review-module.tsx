@@ -68,10 +68,10 @@ export function ReviewModule() {
                   setDraftSnapshot(null);
                 }}
                 className={cn(
-                  "border px-4 py-2 font-mono text-xs uppercase tracking-wide transition-colors",
+                  "rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] [font-stretch:88%] transition-colors",
                   t === periodType
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background hover:border-primary",
+                    ? "bg-bedrock text-primary-foreground"
+                    : "bg-field-deep text-moss hover:bg-bedrock hover:text-primary-foreground",
                 )}
               >
                 {t}
@@ -79,7 +79,7 @@ export function ReviewModule() {
             ))}
           </div>
 
-          <section className="corner-marks border border-border bg-card p-6">
+          <section className="slab p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Button
@@ -188,7 +188,7 @@ export function ReviewModule() {
                 {history.map((r) => (
                   <li
                     key={r.id}
-                    className="border border-border bg-card p-4"
+                    className="rounded-lg bg-card p-4"
                   >
                     <p className="measure text-xs text-dimension">
                       {r.period_type.toUpperCase()} · {r.period_label}

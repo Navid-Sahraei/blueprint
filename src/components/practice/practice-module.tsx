@@ -52,14 +52,14 @@ export function PracticeModule() {
         <p className="measure text-xs text-dimension">LOADING…</p>
       ) : activeSkill ? (
         <>
-          <section className="corner-marks border border-border bg-card p-6">
+          <section className="slab p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="label-technical">Active skill</p>
               <p className="measure text-xs text-dimension">
                 SINCE {activeSkill.start_date}
               </p>
             </div>
-            <h2 className="mt-2 font-mono text-2xl font-semibold text-primary">
+            <h2 className="mt-2 display-sm text-2xl text-ink">
               {activeSkill.skill_name}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -128,7 +128,7 @@ export function PracticeModule() {
               return (
                 <li
                   key={s.id}
-                  className="border border-border bg-card p-4"
+                  className="rounded-lg bg-card p-4"
                 >
                   <p className="font-medium">{s.skill_name}</p>
                   <p className="measure mt-1 text-[10px] text-dimension">

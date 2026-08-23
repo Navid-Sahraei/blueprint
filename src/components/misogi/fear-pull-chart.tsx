@@ -42,7 +42,7 @@ export function FearPullChart({
         stroke="var(--hairline)"
       />
       {gridTicks.map((t) => (
-        <g key={t} stroke="var(--grid-line)">
+        <g key={t} stroke="var(--field-deep)">
           <line x1={x(t)} y1={PAD} x2={x(t)} y2={SIZE - PAD} />
           <line x1={PAD} y1={y(t)} x2={SIZE - PAD} y2={y(t)} />
         </g>
@@ -55,7 +55,7 @@ export function FearPullChart({
         width={SIZE - PAD - x(6)}
         height={y(6) - PAD}
         fill="rgba(196, 85, 26, 0.07)"
-        stroke="var(--accent)"
+        stroke="var(--hivis)"
         strokeDasharray="4 4"
         strokeOpacity={0.5}
       />
@@ -63,10 +63,9 @@ export function FearPullChart({
         x={SIZE - PAD - 6}
         y={PAD + 14}
         textAnchor="end"
-        fontFamily="var(--font-mono)"
         fontSize="8"
         letterSpacing="0.14em"
-        fill="var(--accent)"
+        fill="var(--ink)"
       >
         COMMIT ZONE
       </text>
@@ -76,29 +75,26 @@ export function FearPullChart({
         x={SIZE - PAD}
         y={SIZE - 10}
         textAnchor="end"
-        fontFamily="var(--font-mono)"
         fontSize="9"
         letterSpacing="0.14em"
-        fill="var(--dimension)"
+        fill="var(--moss)"
       >
         FEAR →
       </text>
       <text
         x={10}
         y={PAD - 12}
-        fontFamily="var(--font-mono)"
         fontSize="9"
         letterSpacing="0.14em"
-        fill="var(--dimension)"
+        fill="var(--moss)"
       >
         ↑ PULL
       </text>
       {gridTicks.map((t) => (
         <g
           key={`t-${t}`}
-          fontFamily="var(--font-mono)"
-          fontSize="8"
-          fill="var(--dimension)"
+            fontSize="8"
+          fill="var(--moss)"
         >
           <text x={x(t)} y={SIZE - PAD + 12} textAnchor="middle">
             {t}
@@ -116,9 +112,9 @@ export function FearPullChart({
           cx={x(c.fear_score)}
           cy={y(c.pull_score)}
           r={5.5}
-          fill={isActive(c) ? "var(--accent)" : "var(--blueprint)"}
+          fill={isActive(c) ? "var(--hivis)" : "var(--bedrock)"}
           fillOpacity={c.fifty_percent_check ? 1 : 0}
-          stroke={isActive(c) ? "var(--accent)" : "var(--blueprint)"}
+          stroke={isActive(c) ? "var(--ink)" : "var(--bedrock)"}
           strokeWidth={1.5}
         >
           <title>

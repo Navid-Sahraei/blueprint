@@ -2,7 +2,7 @@ import type { SummarySnapshot } from "@/lib/review/types";
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-border bg-background p-3">
+    <div className="rounded-md bg-field p-3">
       <p className="label-technical">{label}</p>
       <p className="mt-1 text-sm">{value}</p>
     </div>

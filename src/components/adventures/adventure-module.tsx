@@ -82,7 +82,7 @@ export function AdventureModule() {
             }}
           />
 
-          <section className="corner-marks border border-border bg-card p-6">
+          <section className="slab p-6">
             <p className="label-technical">Add your own</p>
             <form onSubmit={handleAdd} className="mt-4 grid gap-3 sm:grid-cols-[1fr_10rem_auto]">
               <Input

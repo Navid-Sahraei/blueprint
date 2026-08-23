@@ -23,10 +23,10 @@ function Chip({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "border border-border bg-background px-3 py-1.5 font-mono text-xs uppercase tracking-wide transition-colors",
+        "rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] [font-stretch:88%] transition-colors bg-field-deep text-moss",
         disabled
           ? "cursor-not-allowed opacity-40"
-          : "hover:border-primary hover:text-primary",
+          : "hover:bg-bedrock hover:text-primary-foreground",
       )}
     >
       {name}
@@ -85,7 +85,7 @@ export function RankStage({
   }
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="label-technical">Choose and rank</p>
         <p className="measure text-xs text-dimension">
@@ -102,12 +102,12 @@ export function RankStage({
         {draft.ranked.map((name, i) => (
           <li
             key={name}
-            className="flex items-center gap-3 border border-border bg-background px-4 py-2.5"
+            className="flex items-center gap-3 rounded-md bg-field px-4 py-2.5"
           >
             <span className="measure w-7 text-sm text-dimension">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <span className="flex-1 font-mono text-sm font-semibold uppercase tracking-wide text-primary">
+            <span className="flex-1 text-sm font-bold uppercase tracking-[0.06em] text-ink">
               {name}
             </span>
             <Button
@@ -139,7 +139,7 @@ export function RankStage({
           </li>
         ))}
         {draft.ranked.length === 0 && (
-          <li className="measure border border-dashed border-border px-4 py-6 text-center text-xs text-dimension">
+          <li className="measure rounded-lg bg-field-deep/60 px-4 py-6 text-center text-xs text-dimension">
             NOTHING CHOSEN YET — PICK FROM THE PILES BELOW
           </li>
         )}

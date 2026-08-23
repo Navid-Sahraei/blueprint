@@ -23,6 +23,26 @@ export function currentYear(d: Date = new Date()): number {
   return d.getFullYear();
 }
 
+/** ISO-8601 week number (1–53) — the unit the year bar is drawn in. */
+export function weekOfYear(d: Date = new Date()): number {
+  const target = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  // Shift to the Thursday of this week; the year that Thursday falls in owns
+  // the week, which is what makes week 1 well-defined at the boundary.
+  target.setDate(target.getDate() + 3 - ((target.getDay() + 6) % 7));
+  const firstThursday = new Date(target.getFullYear(), 0, 4);
+  firstThursday.setDate(
+    firstThursday.getDate() + 3 - ((firstThursday.getDay() + 6) % 7),
+  );
+  return (
+    1 + Math.round((target.getTime() - firstThursday.getTime()) / 604_800_000)
+  );
+}
+
+/** Whether `year` carries a 53rd ISO week. */
+export function weeksInYear(year: number): number {
+  return weekOfYear(new Date(year, 11, 28)) === 53 ? 53 : 52;
+}
+
 /** e.g. "2026-07" */
 export function currentMonth(d: Date = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;

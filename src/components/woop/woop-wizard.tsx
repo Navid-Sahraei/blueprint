@@ -51,7 +51,7 @@ export function WoopWizard({
   }
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="label-technical">New plan</p>
         <p className="measure text-xs text-dimension">

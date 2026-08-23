@@ -27,9 +27,9 @@ export function YearSoFarBand({
             <Link
               key={method.slug}
               href={method.route}
-              className="corner-marks flex flex-col border border-border bg-card p-5 transition-colors hover:border-primary"
+              className="slab flex flex-col p-5 transition-transform hover:-translate-y-0.5"
             >
-              <p className="font-medium">{method.name}</p>
+              <p className="font-semibold text-ink">{method.name}</p>
               <div className="mt-4 flex-1">
                 {progress.kind === "segments" && (
                   <SegmentBar
@@ -41,7 +41,7 @@ export function YearSoFarBand({
                 {progress.kind === "bar" && (
                   <>
                     <ProgressBar pct={progress.pct} />
-                    <p className="measure mt-2 text-xs text-dimension">
+                    <p className="measure mt-2 text-xs text-moss">
                       {progress.pct}%
                       {progress.caption ? ` · ${progress.caption}` : ""}
                     </p>
@@ -51,9 +51,7 @@ export function YearSoFarBand({
                   <WeeklyTrend sessions={data.deepWorkSessions} />
                 )}
                 {progress.kind === "text" && (
-                  <p className="text-sm text-muted-foreground">
-                    {progress.text}
-                  </p>
+                  <p className="text-sm text-moss">{progress.text}</p>
                 )}
               </div>
             </Link>

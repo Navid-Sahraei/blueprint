@@ -20,7 +20,7 @@ export function CompleteForm({
 
   return (
     <form
-      className="mt-2 space-y-3 border border-border bg-background p-3"
+      className="mt-2 space-y-3 rounded-md bg-field p-3"
       onSubmit={(e) => {
         e.preventDefault();
         const m = Number(minutes);

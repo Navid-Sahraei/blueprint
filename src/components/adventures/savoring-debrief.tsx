@@ -26,7 +26,7 @@ export function SavoringDebrief({
   const complete = best.trim() && surprise.trim();
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <p className="label-technical">Savor it — {adventure.title}</p>
       <p className="mt-2 max-w-xl text-sm text-muted-foreground">
         Anticipation and novelty are most of an experience’s payoff (Kumar,

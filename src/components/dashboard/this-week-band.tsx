@@ -6,8 +6,8 @@ import type { Method } from "@/lib/methods";
 import { cn } from "@/lib/utils";
 
 const TONE_TEXT: Record<Tone, string> = {
-  default: "text-foreground",
-  accent: "text-accent",
+  default: "text-ink",
+  accent: "text-ink",
   warning: "text-destructive",
 };
 
@@ -30,12 +30,16 @@ export function ThisWeekBand({
             <Link
               key={method.slug}
               href={method.route}
-              className="corner-marks border border-border bg-card p-4 transition-colors hover:border-primary"
+              className="slab relative overflow-hidden p-4 transition-transform hover:-translate-y-0.5"
             >
+              {/* Hi-vis edge marks the cards that want you today. */}
+              {card.tone === "accent" && (
+                <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-hivis" />
+              )}
               <p className="label-technical truncate">{method.name}</p>
               <p
                 className={cn(
-                  "measure mt-1.5 text-sm font-medium",
+                  "measure mt-1.5 text-sm font-semibold",
                   TONE_TEXT[card.tone],
                 )}
               >

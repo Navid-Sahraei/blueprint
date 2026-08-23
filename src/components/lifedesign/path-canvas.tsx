@@ -30,11 +30,11 @@ export function PathCanvas({
   }
 
   return (
-    <section className="corner-marks flex flex-col border border-border bg-card p-5">
+    <section className="slab flex flex-col p-5">
       <p className="measure text-xs text-dimension">
         PATH {String(index + 1).padStart(2, "0")}
       </p>
-      <h2 className="mt-1 font-mono text-lg font-semibold text-primary">
+      <h2 className="mt-1 display-sm text-lg text-ink">
         {name}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{prompt}</p>

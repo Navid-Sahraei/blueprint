@@ -6,13 +6,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-  getMethod,
-  LAYERS,
-  METHODS,
-  SOURCE_KIND_LABEL,
-} from "@/lib/methods";
+import { getMethod, LAYERS, METHODS, SOURCE_KIND_LABEL } from "@/lib/methods";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -27,10 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const method = getMethod(slug);
   if (!method) return {};
-  return {
-    title: method.name,
-    description: method.tagline,
-  };
+  return { title: method.name, description: method.tagline };
 }
 
 export default async function MethodPage({
@@ -43,91 +34,130 @@ export default async function MethodPage({
   if (!method) notFound();
 
   const layer = LAYERS.find((l) => l.id === method.layerId)!;
+  const peerReviewed = method.sources.filter(
+    (s) => s.kind === "peer-reviewed",
+  ).length;
 
   return (
     <>
       <SiteHeader />
       <main className="flex-1">
-        <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-          <p className="label-technical mb-4">
-            Layer {String(layer.id).padStart(2, "0")} · {layer.name}
-          </p>
-          <h1 className="font-mono text-3xl font-semibold text-primary sm:text-4xl">
-            {method.name}
-          </h1>
-          <p className="mt-3 text-lg text-muted-foreground">{method.tagline}</p>
-
-          <Separator className="my-8" />
-
-          <section>
-            <h2 className="label-technical mb-3">What it does</h2>
-            <p className="leading-relaxed">{method.description}</p>
-          </section>
-
-          <section className="mt-10">
-            <h2 className="label-technical mb-3">Why this works</h2>
-            <p className="leading-relaxed">{method.whyItWorks}</p>
-          </section>
-
-          {method.honestyNote && (
-            <section className="corner-marks mt-10 border border-border bg-secondary/60 p-5">
-              <h2 className="label-technical mb-2">Honest caveat</h2>
-              <p className="text-sm leading-relaxed">{method.honestyNote}</p>
-            </section>
-          )}
-
-          <section className="mt-10">
-            <h2 className="label-technical mb-3">Inside the module</h2>
-            <ul className="space-y-2">
-              {method.features.map((feature) => (
-                <li key={feature} className="flex gap-3 text-sm">
-                  <span className="measure text-dimension" aria-hidden>
-                    —
-                  </span>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="mt-10">
-            <h2 className="label-technical mb-3">Sources</h2>
-            <ul className="space-y-4">
-              {method.sources.map((source) => (
-                <li
-                  key={source.citation}
-                  className="border-l-2 border-border pl-4"
-                >
-                  <Badge variant="outline" className="mb-1.5">
-                    {SOURCE_KIND_LABEL[source.kind]}
-                  </Badge>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
-                    {source.citation}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <Separator className="my-10" />
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Link
-              href="/app/dashboard"
-              className={cn(buttonVariants({ variant: "accent" }))}
-            >
-              {method.freeTier
-                ? "Use this method free"
-                : "Start your Blueprint"}
-            </Link>
+        <div className="blueprint-grid">
+          <div className="mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6 sm:pt-14">
             <Link
               href="/methods"
-              className={cn(buttonVariants({ variant: "ghost" }))}
+              className="label-technical inline-block hover:text-ink"
             >
               ← All methods
             </Link>
+            <p className="label-technical mt-6">
+              Layer {String(layer.id).padStart(2, "0")} · {layer.name}
+            </p>
+            <h1 className="display mt-3 max-w-[16ch] text-[clamp(2.25rem,5.5vw,3.75rem)] text-ink">
+              {method.name}
+            </h1>
+            <p className="prose-serif mt-4 max-w-2xl text-[1.125rem] text-moss">
+              {method.tagline}
+            </p>
           </div>
-        </article>
+        </div>
+
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+          {/* The argument */}
+          <article className="slab p-6 sm:p-9">
+            <section>
+              <h2 className="label-technical mb-3">What it does</h2>
+              <p className="prose-serif text-[1.0625rem] text-ink">
+                {method.description}
+              </p>
+            </section>
+
+            <section className="mt-10">
+              <h2 className="label-technical mb-3">Why this works</h2>
+              <p className="prose-serif text-[1.0625rem] text-ink">
+                {method.whyItWorks}
+              </p>
+            </section>
+
+            {method.honestyNote && (
+              /* The accent's clearest job on the whole site: the place where
+                 the product argues against its own marketing. */
+              <section className="mt-10 overflow-hidden rounded-md bg-field">
+                <p className="bg-hivis px-5 py-2 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-ink [font-stretch:88%]">
+                  Where the evidence runs thin
+                </p>
+                <p className="prose-serif px-5 py-4 text-[0.9375rem] text-ink">
+                  {method.honestyNote}
+                </p>
+              </section>
+            )}
+
+            <section className="mt-10">
+              <h2 className="label-technical mb-4">Sources</h2>
+              <ul className="space-y-5">
+                {method.sources.map((source) => (
+                  <li key={source.citation}>
+                    <Badge variant="outline" className="mb-2">
+                      {SOURCE_KIND_LABEL[source.kind]}
+                    </Badge>
+                    <p className="prose-serif text-[0.9375rem] text-moss">
+                      {source.citation}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </article>
+
+          {/* At a glance */}
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
+            <div className="slab p-6">
+              <h2 className="label-technical mb-4">Inside the module</h2>
+              <ul className="space-y-3">
+                {method.features.map((feature) => (
+                  <li key={feature} className="flex gap-3 text-sm text-ink">
+                    <span
+                      aria-hidden
+                      className="mt-[0.4375rem] h-[3px] w-3 shrink-0 bg-moss-faint"
+                    />
+                    <span className="leading-snug">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="slab p-6">
+              <dl className="space-y-3 text-sm">
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-moss">Sources cited</dt>
+                  <dd className="measure font-semibold text-ink">
+                    {method.sources.length}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-moss">Peer-reviewed</dt>
+                  <dd className="measure font-semibold text-ink">
+                    {peerReviewed}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-moss">Tier</dt>
+                  <dd>
+                    <Badge variant={method.freeTier ? "accent" : "default"}>
+                      {method.freeTier ? "Free" : "Pro"}
+                    </Badge>
+                  </dd>
+                </div>
+              </dl>
+              <Link
+                href={method.route}
+                className={cn(buttonVariants({ variant: "accent" }), "mt-6 w-full")}
+              >
+                {method.freeTier ? "Use this method free" : "Open the module"}
+              </Link>
+            </div>
+          </aside>
+        </div>
       </main>
       <SiteFooter />
     </>

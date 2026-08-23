@@ -40,7 +40,7 @@ function AdventureCard({
   const [companions, setCompanions] = useState(adventure.companions);
 
   return (
-    <div className="border border-border bg-background p-4">
+    <div className="rounded-md bg-field p-4">
       <p className="font-medium">{adventure.title}</p>
       <p className="measure mt-1 text-[10px] text-dimension">
         {adventure.type ? TYPE_LABEL[adventure.type].toUpperCase() : "UNCATEGORIZED"}
@@ -189,7 +189,7 @@ export function IdeaBoard({
           .filter((a) => a.status === col.status)
           .sort((a, b) => a.created_at.localeCompare(b.created_at));
         return (
-          <div key={col.status} className="border border-border bg-card">
+          <div key={col.status} className="rounded-lg bg-card">
             <div className="flex items-baseline justify-between border-b border-border px-4 py-2">
               <span className="label-technical">{col.label}</span>
               <span className="measure text-xs text-dimension">

@@ -11,6 +11,9 @@ cross-module dashboard. The app runs entirely local-first (browser
 localStorage) — there are no real user accounts yet. See "What's not done"
 below.
 
+**Design:** v3 ("Load-bearing") — see `docs/design-brief.md`. Earlier visual
+versions are preserved as branches: `v1.0-snapshot` and `v2.0-snapshot`.
+
 ## Stack
 
 - **Next.js 16** (App Router) + TypeScript
@@ -18,8 +21,9 @@ below.
 - **Supabase** (Postgres + Auth + RLS) — schema in `supabase/migrations`,
   written and migration-tested, not yet connected to a live project
 - **Stripe** (subscriptions — not yet wired)
-- Fonts self-hosted via Fontsource: IBM Plex Mono (display/measurements) +
-  Inter Variable (body)
+- Fonts self-hosted via Fontsource: Archivo Variable (the whole interface —
+  the `wdth` axis supplies both the heavy expanded display cut and the normal
+  UI cut) + Source Serif 4 Variable (method prose and citations)
 
 ## Development
 
@@ -50,6 +54,8 @@ src/lib/<module>/       each module's local-first data layer (types, store,
                         hook) — shapes match the Supabase tables 1:1
 src/lib/ics.ts          dependency-free .ics generation for "Add to
                         calendar" buttons (Misogi, Adventures, Review)
+src/components/year-bar.tsx  the signature mark — every week of the year,
+                        grouped by quarter, current week in hi-vis
 src/components/ui/      shadcn-style primitives
 supabase/               SQL migrations (all module tables + RLS)
 docs/                   design brief
@@ -62,6 +68,24 @@ Adventure Ledger, Deep Work & Time Blocking, Mental Contrasting (built on the
 `woop` route/tables — the method's generic scientific name is used in the UI
 to avoid trading on Gabriele Oettingen's WOOP branding), Habit Foundry,
 Deliberate Practice Tracker, Annual / Quarterly Review, Gratitude Practice.
+
+## Design system
+
+Tokens live at the top of `src/app/globals.css` and everything else inherits
+them. The vocabulary is small on purpose:
+
+- `.slab` — raised mass (a card). No border, no shadow; the ground colour
+  separates it.
+- `.mass` — inverted heavy surface (the footer, the Pro pricing tier).
+- Inputs are **wells** recessed into slabs rather than bordered boxes.
+- `.display` / `.display-sm` — the heavy expanded cut of Archivo. Headings.
+- `.prose-serif` — Source Serif, for the argument (method copy, citations).
+- `.label-technical` — the compact uppercase eyebrow.
+
+Hi-vis yellow (`--hivis`) is the only accent, and it is **fill-only**: it sits
+beneath near-black type or acts as a solid position marker. It is never used
+as coloured text on a light surface. `--accent-foreground` is ink rather than
+white so this holds by default.
 
 ## Content standards (binding)
 

@@ -84,7 +84,7 @@ export function MisogiModule() {
           />
 
           {/* Safety note — required copy */}
-          <section className="border border-border bg-secondary/50 p-4">
+          <section className="rounded-md bg-field p-4">
             <p className="text-sm text-muted-foreground">
               <Badge variant="outline" className="mr-2">
                 Safety
@@ -108,10 +108,10 @@ export function MisogiModule() {
                   return (
                     <li
                       key={m.id}
-                      className="corner-marks border border-border bg-card p-5"
+                      className="slab p-5"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3 className="font-mono text-lg font-semibold text-primary">
+                        <h3 className="display-sm text-lg text-ink">
                           {m.title}
                         </h3>
                         <Badge

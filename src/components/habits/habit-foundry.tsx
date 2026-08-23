@@ -98,7 +98,7 @@ export function HabitFoundry() {
         <>
           {/* Active install */}
           {installing ? (
-            <section className="corner-marks border border-border bg-card p-6">
+            <section className="slab p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="label-technical">
                   Installing · {installing.quarter}
@@ -107,7 +107,7 @@ export function HabitFoundry() {
                   DAY {day} · MEDIAN {MEDIAN_DAYS_TO_AUTOMATIC}
                 </p>
               </div>
-              <h2 className="mt-2 font-mono text-2xl font-semibold text-primary">
+              <h2 className="mt-2 display-sm text-2xl text-ink">
                 {installing.title}
               </h2>
               {installing.identity_line && (
@@ -170,7 +170,7 @@ export function HabitFoundry() {
               />
             </section>
           ) : (
-            <section className="border border-dashed border-border p-6">
+            <section className="slab p-6">
               <p className="label-technical">No habit installing</p>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 Pick one from the backlog and begin its install, or add a new
@@ -202,7 +202,7 @@ export function HabitFoundry() {
           {/* Add / edit form */}
           <section
             ref={formRef}
-            className="corner-marks border border-border bg-card p-6"
+            className="slab p-6"
           >
             <div className="flex items-center justify-between gap-4">
               <h2 className="label-technical">

@@ -31,7 +31,7 @@ export function IdeaPrompts({
   }
 
   return (
-    <section className="corner-marks border border-border bg-card p-6">
+    <section className="slab p-6">
       <p className="label-technical">Need an idea?</p>
       <p className="mt-2 max-w-xl text-sm text-muted-foreground">
         Five categories, so the ledger doesn’t turn into six versions of the
@@ -45,10 +45,10 @@ export function IdeaPrompts({
             type="button"
             onClick={() => pickType(t)}
             className={cn(
-              "border px-3 py-1.5 font-mono text-xs uppercase tracking-wide transition-colors",
+              "rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] [font-stretch:88%] transition-colors",
               t === type
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-background hover:border-primary",
+                ? "bg-bedrock text-primary-foreground"
+                : "bg-field-deep text-moss hover:bg-bedrock hover:text-primary-foreground",
             )}
           >
             {TYPE_LABEL[t]}
@@ -56,7 +56,7 @@ export function IdeaPrompts({
         ))}
       </div>
 
-      <div className="mt-5 border border-border bg-background p-5">
+      <div className="mt-5 rounded-md bg-field p-5">
         <p className="text-sm">{prompt}</p>
       </div>
 
