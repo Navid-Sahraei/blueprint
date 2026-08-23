@@ -97,7 +97,7 @@ export default function PricingPage() {
               <ul className="mt-8 space-y-3">
                 {PRO_FEATURES.map((feature) => (
                   <li key={feature} className="flex gap-3 text-sm text-[#f2f4ef]">
-                    <Check className="mt-0.5 size-4 shrink-0 text-hivis" aria-hidden />
+                    <Check className="mt-0.5 size-4 shrink-0 text-accent-bright" aria-hidden />
                     <span className="leading-snug">{feature}</span>
                   </li>
                 ))}
@@ -122,14 +122,14 @@ export default function PricingPage() {
               Prefer paper?{" "}
               <a
                 href="#pdf-coming-soon"
-                className="font-medium text-ink underline decoration-hivis decoration-[2px] underline-offset-4 hover:decoration-ink"
+                className="font-medium text-ink underline decoration-accent decoration-[2px] underline-offset-4 hover:decoration-ink"
               >
                 Get the printable planner
               </a>
               . Live in Notion?{" "}
               <a
                 href="#notion-coming-soon"
-                className="font-medium text-ink underline decoration-hivis decoration-[2px] underline-offset-4 hover:decoration-ink"
+                className="font-medium text-ink underline decoration-accent decoration-[2px] underline-offset-4 hover:decoration-ink"
               >
                 Use it in Notion
               </a>

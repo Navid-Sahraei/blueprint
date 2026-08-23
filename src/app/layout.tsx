@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-// One grotesque with a width axis (62–125%) carries display and interface;
-// the serif carries long-form method prose and citations.
-import "@fontsource-variable/archivo/wdth.css";
-import "@fontsource-variable/source-serif-4";
+// Fraunces (full variable — opsz/SOFT/WONK/wght) carries the voice: headlines
+// and the argument prose. Hanken Grotesk runs the interface.
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/hanken-grotesk";
 import "./globals.css";
 
 export const metadata: Metadata = {

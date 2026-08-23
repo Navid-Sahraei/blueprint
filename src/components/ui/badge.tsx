@@ -8,12 +8,12 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-bedrock text-primary-foreground",
+        default: "bg-oxblood text-primary-foreground",
         secondary: "bg-secondary text-secondary-foreground",
-        outline: "bg-field-deep text-moss",
+        outline: "bg-paper-deep text-taupe",
         quiet:
-          "bg-transparent text-moss shadow-[inset_0_0_0_1.5px_rgba(24,35,27,0.22)]",
-        accent: "bg-hivis text-ink",
+          "bg-transparent text-taupe shadow-[inset_0_0_0_1.5px_rgba(36,27,28,0.2)]",
+        accent: "bg-accent text-accent-foreground",
       },
     },
     defaultVariants: { variant: "default" },

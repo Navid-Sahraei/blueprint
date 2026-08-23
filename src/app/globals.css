@@ -1,61 +1,57 @@
 @import "tailwindcss";
 
 /*
-  Blueprint v3 design tokens — identity: LOAD-BEARING.
+  Blueprint v4 design tokens — identity: EDITORIAL / "The Almanac".
 
-  v1/v2 drew an architectural blueprint: hairlines, graph paper, mono
-  annotations, square corners. It described the product's name instead of
-  the product's claim.
-
-  The claim is that the structure holds under a year's weight. So v3 stops
-  drawing lines and starts placing mass: heavy slabs on coloured ground,
-  separated by space rather than borders, stacked footing-upward. Colour is
-  lichen (ground), spruce (mass), and one hi-vis marking yellow reserved for
-  the thing you are meant to act on right now.
+  v3 was "load-bearing": sage ground, heavy expanded grotesque, hi-vis yellow.
+  v4 keeps that structure — slabs on coloured ground, the year bar, the stepped
+  stack — but re-skins it as a warm printed almanac: an ivory page, a
+  high-contrast Fraunces serif carrying the voice, a humanist grotesque running
+  the interface, and a single raspberry accent. The dark surfaces are oxblood,
+  not black, so the whole thing reads as ink-on-good-paper rather than SaaS.
 */
 :root {
   /* Core palette */
-  --field: #c9d3bf; /* pale lichen — page ground */
-  --field-deep: #b6c2ab; /* ground, one step down (wells, tracks) */
-  --slab: #fcfcfa; /* raised mass — cards, panels */
-  --bedrock: #18231b; /* deep spruce — heavy mass, primary fills */
-  --bedrock-lift: #24352a; /* bedrock hover */
-  --ink: #101409; /* near-black type, green cast */
-  /* Secondary type is set dark enough to clear 4.5:1 on the *ground*, not
-     just on slabs — the hero's argument is set on bare ground. */
-  --moss: #4a5645;
-  --moss-faint: #6d7868; /* tertiary type, placeholders */
+  --paper: #f6efe4; /* warm ivory — page ground */
+  --paper-deep: #ebe0d0; /* ground one step down (wells, tracks, chips) */
+  --slab: #fffdf8; /* raised mass — cards, panels */
+  --oxblood: #2a1a1f; /* deep warm plum — heavy mass, dark surfaces */
+  --oxblood-lift: #3c272d; /* oxblood hover */
+  --ink: #241b1c; /* warm plum-black type */
+  --taupe: #6a5b54; /* secondary type on light */
+  --taupe-faint: #9a897d; /* tertiary type, placeholders */
 
-  /* The one accent. Hi-vis marking yellow: only ever a FILL beneath
-     near-black type, or a solid position marker. Never type on light. */
-  --hivis: #edc42b;
-  --hivis-deep: #d9b11c;
+  /* The one accent — raspberry. Deep enough to carry white type on fills and
+     to read as text on the ivory ground at large/bold sizes. */
+  --accent: #c23a5e;
+  --accent-deep: #a72d4d; /* accent hover */
+  --accent-bright: #e0577b; /* pure-colour markers/underlines (no text on them) */
 
-  --brick: #8e3b2b; /* the single alarm colour */
+  --alarm: #b23a2f; /* the single alarm colour, distinct from the accent */
 
   /* Structural */
-  --hairline: rgba(24, 35, 27, 0.14); /* used only where a real division exists */
+  --hairline: rgba(36, 27, 28, 0.14);
 
   /* Semantic (shadcn-compatible) */
-  --background: var(--field);
+  --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--slab);
   --card-foreground: var(--ink);
   --popover: var(--slab);
   --popover-foreground: var(--ink);
-  --primary: var(--bedrock);
-  --primary-foreground: #f2f4ef;
-  --secondary: rgba(24, 35, 27, 0.07);
-  --secondary-foreground: var(--bedrock);
-  --muted: rgba(24, 35, 27, 0.05);
-  --muted-foreground: var(--moss);
-  --accent-token: var(--hivis);
-  --accent-foreground: var(--ink);
-  --destructive: var(--brick);
-  --destructive-foreground: #fbf6f4;
+  --primary: var(--oxblood);
+  --primary-foreground: #f6ece6;
+  --secondary: rgba(36, 27, 28, 0.06);
+  --secondary-foreground: var(--oxblood);
+  --muted: rgba(36, 27, 28, 0.04);
+  --muted-foreground: var(--taupe);
+  --accent-token: var(--accent);
+  --accent-foreground: #fffdf8;
+  --destructive: var(--alarm);
+  --destructive-foreground: #fdf5f4;
   --border: var(--hairline);
-  --input: rgba(24, 35, 27, 0.2);
-  --ring: var(--bedrock);
+  --input: rgba(36, 27, 28, 0.18);
+  --ring: var(--accent);
   --radius: 1rem;
 }
 
@@ -80,34 +76,44 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-field: var(--field);
-  --color-field-deep: var(--field-deep);
+  /* v4 names */
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
   --color-slab: var(--slab);
-  --color-bedrock: var(--bedrock);
-  --color-bedrock-lift: var(--bedrock-lift);
+  --color-oxblood: var(--oxblood);
+  --color-oxblood-lift: var(--oxblood-lift);
   --color-ink: var(--ink);
-  --color-moss: var(--moss);
-  --color-moss-faint: var(--moss-faint);
-  --color-hivis: var(--hivis);
-  --color-hivis-deep: var(--hivis-deep);
+  --color-taupe: var(--taupe);
+  --color-taupe-faint: var(--taupe-faint);
+  --color-raspberry: var(--accent);
+  --color-raspberry-deep: var(--accent-deep);
+  --color-raspberry-bright: var(--accent-bright);
 
-  /* v2 aliases kept so module code that still asks for them stays coherent */
-  --color-blueprint: var(--bedrock);
-  --color-blueprint-deep: var(--bedrock-lift);
-  --color-paper: var(--field);
+  /* Aliases so v2/v3 module code keeps resolving without edits. The old
+     "hivis"/"bedrock"/"field" names now point at the editorial palette; every
+     `bg-hivis` becomes a raspberry marker, every `bg-bedrock` becomes oxblood. */
+  --color-hivis: var(--accent-bright);
+  --color-hivis-deep: var(--accent-deep);
+  --color-bedrock: var(--oxblood);
+  --color-bedrock-lift: var(--oxblood-lift);
+  --color-field: var(--paper);
+  --color-field-deep: var(--paper-deep);
+  --color-blueprint: var(--oxblood);
+  --color-blueprint-deep: var(--oxblood-lift);
   --color-paper-raised: var(--slab);
   --color-graphite: var(--ink);
-  --color-dimension: var(--moss-faint);
+  --color-moss: var(--taupe);
+  --color-moss-faint: var(--taupe-faint);
+  --color-dimension: var(--taupe-faint);
 
-  /* One grotesque with a width axis carries the whole interface; the serif
-     carries the argument (method prose, citations). No mono anywhere — that
-     was v2's tell. */
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
-  --font-mono: "Archivo Variable", system-ui, sans-serif;
-  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  /* Fraunces carries the voice (headlines + the argument prose); Hanken
+     Grotesk runs the interface. No third family, no mono. */
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
-  --radius-sm: 0.625rem;
-  --radius-md: 0.875rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.375rem;
 }
@@ -122,108 +128,101 @@ body {
 
 /* ---------- Type roles ---------- */
 
-/* Display: heavy and expanded. Mass, not annotation. Headings only. */
+/* Display: high-contrast Fraunces at its display optical size. The voice. */
 .display {
-  font-stretch: 118%;
-  font-weight: 800;
-  letter-spacing: -0.022em;
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 144, "wght" 580, "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.018em;
   line-height: 0.98;
 }
 
 .display-sm {
-  font-stretch: 112%;
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 60, "wght" 560, "SOFT" 0, "WONK" 0;
+  letter-spacing: -0.012em;
   line-height: 1.08;
 }
 
-/* The argument: long-form method copy, citations, quotes. */
+/* The argument: long-form method copy, citations, quotes. Fraunces at a text
+   optical size, lightened, with a little SOFT to warm the terminals. */
 .prose-serif {
   font-family: var(--font-serif);
-  line-height: 1.65;
+  font-variation-settings: "opsz" 26, "wght" 380, "SOFT" 40, "WONK" 0;
+  line-height: 1.6;
 }
 
-/* Small caps-style eyebrow. Was mono in v2; now a compact heavy grotesque. */
+/* Compact uppercase eyebrow, set in the grotesque. */
 .label-technical {
-  font-stretch: 88%;
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--moss);
+  color: var(--taupe);
 }
 
-/* Numbers and dates. Aligned figures, no letterspaced-mono affectation. */
+/* Numbers and dates. */
 .measure {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
 }
 
 /* ---------- Surfaces ---------- */
 
-/* A slab: raised mass. No border, no shadow — the ground colour does the
-   separating. This is the app's fundamental object. */
+/* A slab: raised mass. No border, no shadow — the ground colour separates it. */
 .slab {
   background: var(--slab);
   border-radius: var(--radius);
 }
 
-/* Heavy mass — inverted surface. Sets its own focus ring. */
+/* Heavy mass — inverted oxblood surface. */
 .mass {
-  background: var(--bedrock);
-  color: #f2f4ef;
+  background: var(--oxblood);
+  color: #f6ece6;
   border-radius: var(--radius);
 }
 .mass :focus-visible {
-  outline-color: var(--hivis);
+  outline-color: var(--accent-bright);
 }
 
-/* v2 held these; redefined so every module inherits v3 without edits. */
-
-/* Corner registration marks are gone — slabs read cleaner without them. */
+/* v2/v3 held these; kept as no-ops so old class names stay coherent. */
 .corner-marks {
   position: relative;
 }
 
-/* Graph paper is gone. A faint stratum wash gives depth instead. */
+/* A faint warm wash gives depth at the top of hero/section grounds. */
 .blueprint-grid {
   background-image: linear-gradient(
     to bottom,
-    rgba(252, 252, 250, 0.5),
-    rgba(252, 252, 250, 0) 320px
+    rgba(255, 253, 248, 0.6),
+    rgba(255, 253, 248, 0) 320px
   );
 }
 
-/* ---------- The signature: the stack ---------- */
+/* ---------- The stepped stack ---------- */
 
-/*
-  Five layers, stacked footing-upward. Each step up is inset, so the
-  silhouette reads as something bearing load. The numeral is cut into the
-  slab as mass, not printed as a label.
-*/
 .stack-step {
   border-radius: var(--radius);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 220ms ease;
 }
+/* Stack numerals are Fraunces display figures cut into the slab as mass. */
 .stack-numeral {
-  font-stretch: 125%;
-  font-weight: 800;
-  line-height: 0.78;
-  letter-spacing: -0.04em;
+  font-family: var(--font-serif);
+  font-variation-settings: "opsz" 144, "wght" 460, "SOFT" 0, "WONK" 0;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
-/* Ground track behind any filled bar. */
 .track {
-  background: var(--field-deep);
+  background: var(--paper-deep);
 }
 
 /* ---------- Motion ---------- */
 
-/* Mass settles. Bottom-up, because that is the order it would be built in. */
 @keyframes settle {
   from {
     opacity: 0;
@@ -237,8 +236,6 @@ body {
 .settle {
   animation: settle 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-
-/* v2 name kept — modules call it on their h1. Now a quiet settle. */
 .draft-in {
   animation: settle 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -278,22 +275,20 @@ body {
 }
 
 input[type="range"] {
-  accent-color: var(--bedrock);
+  accent-color: var(--accent);
 }
 
 ::selection {
-  background: var(--hivis);
+  background: rgba(194, 58, 94, 0.2);
   color: var(--ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  /* `transition-colors` animates outline-color too, so without this the ring
-     fades in from the element's text colour. A focus ring should be instant. */
   transition-duration: 0s;
 }
 
 ::placeholder {
-  color: var(--moss-faint);
+  color: var(--taupe-faint);
 }

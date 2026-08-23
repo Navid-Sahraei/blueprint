@@ -82,8 +82,8 @@ export default async function MethodPage({
             {method.honestyNote && (
               /* The accent's clearest job on the whole site: the place where
                  the product argues against its own marketing. */
-              <section className="mt-10 overflow-hidden rounded-md bg-field">
-                <p className="bg-hivis px-5 py-2 text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-ink [font-stretch:88%]">
+              <section className="mt-10 overflow-hidden rounded-md bg-paper-deep">
+                <p className="bg-accent px-5 py-2 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-accent-foreground">
                   Where the evidence runs thin
                 </p>
                 <p className="prose-serif px-5 py-4 text-[0.9375rem] text-ink">

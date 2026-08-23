@@ -13,12 +13,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-bedrock text-primary-foreground hover:bg-bedrock-lift",
-        accent: "bg-hivis text-ink hover:bg-hivis-deep",
+        default: "bg-oxblood text-primary-foreground hover:bg-oxblood-lift",
+        accent: "bg-accent text-accent-foreground hover:bg-raspberry-deep",
         outline:
-          "bg-transparent text-bedrock shadow-[inset_0_0_0_1.5px_rgba(24,35,27,0.28)] hover:bg-secondary",
-        ghost: "text-bedrock hover:bg-secondary",
-        link: "text-bedrock underline underline-offset-4 decoration-[1.5px] decoration-hivis hover:decoration-bedrock",
+          "bg-transparent text-ink shadow-[inset_0_0_0_1.5px_rgba(36,27,28,0.26)] hover:bg-secondary",
+        ghost: "text-ink hover:bg-secondary",
+        link: "text-accent underline underline-offset-4 decoration-[1.5px] decoration-raspberry-bright hover:decoration-accent",
         destructive: "bg-destructive text-destructive-foreground hover:opacity-90",
       },
       size: {

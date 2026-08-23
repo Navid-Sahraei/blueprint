@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { Wordmark } from "@/components/brand-mark";
+
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -13,11 +15,12 @@ export default function SignupPage() {
   return (
     <main className="blueprint-grid flex min-h-screen items-center justify-center px-4">
       <div className="slab w-full max-w-sm p-8">
-        <Link href="/" className="group inline-block" aria-label="Blueprint, home">
-          <span className="display block text-sm uppercase tracking-[0.02em] text-ink">
-            Blueprint
-          </span>
-          <span className="mt-0.5 block h-[3px] w-full bg-hivis transition-colors group-hover:bg-bedrock" />
+        <Link
+          href="/"
+          className="inline-block text-ink transition-colors hover:text-accent"
+          aria-label="Blueprint, home"
+        >
+          <Wordmark />
         </Link>
         <h1 className="mt-6 display-sm text-xl text-ink">
           Signups are closed for now

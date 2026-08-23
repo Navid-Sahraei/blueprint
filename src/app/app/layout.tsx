@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AppNav } from "@/components/app-nav";
+import { Wordmark } from "@/components/brand-mark";
 
 export default function AppLayout({
   children,
@@ -11,13 +12,10 @@ export default function AppLayout({
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 sm:px-6">
           <Link
             href="/app/dashboard"
-            className="group hidden shrink-0 sm:block"
+            className="hidden shrink-0 text-ink transition-colors hover:text-accent sm:block"
             aria-label="Blueprint dashboard"
           >
-            <span className="display block text-[0.9375rem] uppercase tracking-[0.02em] text-ink">
-              Blueprint
-            </span>
-            <span className="mt-0.5 block h-[3px] w-full bg-hivis transition-colors group-hover:bg-bedrock" />
+            <Wordmark markSize={19} text="text-[1.0625rem]" />
           </Link>
           <div className="relative min-w-0 flex-1">
             <AppNav />
