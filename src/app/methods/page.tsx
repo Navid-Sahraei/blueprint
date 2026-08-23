@@ -36,28 +36,37 @@ export default function MethodsPage() {
 
         <div className="mx-auto max-w-6xl space-y-4 px-4 pb-8 sm:px-6">
           {LAYERS.map((layer) => (
-            <section key={layer.id} className="slab p-6 sm:p-7">
-              <div className="flex items-start gap-4 sm:gap-5">
+            <section
+              key={layer.id}
+              className="slab relative overflow-hidden p-6 sm:p-7"
+            >
+              <span
+                aria-hidden
+                className={`absolute inset-y-0 left-0 w-1.5 bg-l${layer.id}`}
+              />
+              <div className="flex items-start gap-4 pl-3 sm:gap-5">
                 <span
                   aria-hidden
-                  className="stack-numeral shrink-0 text-[2.875rem] text-field-deep"
+                  className={`stack-numeral shrink-0 text-[2.875rem] text-l${layer.id}`}
                 >
                   {String(layer.id).padStart(2, "0")}
                 </span>
                 <div className="min-w-0">
-                  <h2 className="display-sm text-xl text-ink">{layer.name}</h2>
-                  <p className="prose-serif mt-1 text-[0.9375rem] text-moss">
-                    {layer.question}
+                  <p className={`label-technical text-l${layer.id}`}>
+                    {layer.name}
                   </p>
+                  <h2 className="display-sm mt-1 text-xl text-ink">
+                    {layer.question}
+                  </h2>
                 </div>
               </div>
 
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-6 grid gap-3 pl-3 sm:grid-cols-2 lg:grid-cols-3">
                 {methodsByLayer(layer.id).map((method) => (
                   <li key={method.slug}>
                     <Link
                       href={`/methods/${method.slug}`}
-                      className="flex h-full flex-col rounded-md bg-field p-4 transition-colors hover:bg-field-deep"
+                      className={`flex h-full flex-col rounded-md p-4 transition-colors bg-l${layer.id}-tint`}
                     >
                       <span className="flex items-start justify-between gap-2">
                         <span className="font-semibold leading-snug text-ink">

@@ -50,7 +50,7 @@ export default async function MethodPage({
             >
               ← All methods
             </Link>
-            <p className="label-technical mt-6">
+            <p className={`label-technical mt-6 text-l${layer.id}`}>
               Layer {String(layer.id).padStart(2, "0")} · {layer.name}
             </p>
             <h1 className="display mt-3 max-w-[16ch] text-[clamp(2.25rem,5.5vw,3.75rem)] text-ink">

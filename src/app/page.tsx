@@ -3,8 +3,10 @@ import { ArrowRight } from "lucide-react";
 
 import { CtaBand } from "@/components/cta-band";
 import { LandingDemo } from "@/components/landing-demo";
+import { CountUp } from "@/components/reactbits/count-up";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { StatsStrip } from "@/components/stats-strip";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { currentYear, weekOfYear, weeksInYear } from "@/lib/dates";
@@ -51,6 +53,30 @@ const STEP_IN = [
   "lg:ml-[4.5rem]",
   "lg:ml-24",
 ] as const;
+
+/* Each layer's signature colour, as literal utility classes so Tailwind emits
+   them (a lookup of `text-l${id}` strings would be invisible to the scanner). */
+const LAYER_TEXT: Record<Layer["id"], string> = {
+  1: "text-l1",
+  2: "text-l2",
+  3: "text-l3",
+  4: "text-l4",
+  5: "text-l5",
+};
+const LAYER_SPINE: Record<Layer["id"], string> = {
+  1: "bg-l1",
+  2: "bg-l2",
+  3: "bg-l3",
+  4: "bg-l4",
+  5: "bg-l5",
+};
+const LAYER_TINT: Record<Layer["id"], string> = {
+  1: "bg-l1-tint",
+  2: "bg-l2-tint",
+  3: "bg-l3-tint",
+  4: "bg-l4-tint",
+  5: "bg-l5-tint",
+};
 
 const KIND_DOT: Record<SourceKind, string> = {
   "peer-reviewed": "bg-turquoise",
@@ -195,12 +221,17 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* ---- By the numbers ---- */}
+        <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-16">
+          <StatsStrip />
+        </section>
+
         {/* ---- Why this one holds ---- */}
         <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
           <div className="max-w-3xl">
             <p className="label-technical mb-3">Why this one holds</p>
             <h2 className="display-sm text-[clamp(1.75rem,4vw,2.5rem)] text-ink">
-              One system instead of five.
+              One system, <span className="gradient-text">not five apps</span>.
             </h2>
             <p className="prose-serif mt-4 text-[1.0625rem] text-taupe">
               Ten proven planning methods across five layers — from setting
@@ -214,7 +245,8 @@ export default function LandingPage() {
 
           {/* Bento of honest differentiators */}
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            <div className="slab p-6 sm:col-span-2 lg:col-span-3">
+            <div className="slab relative overflow-hidden p-6 sm:col-span-2 lg:col-span-3">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-l4" />
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="display-sm text-lg text-ink">
                   Honest about the limits
@@ -222,8 +254,9 @@ export default function LandingPage() {
                 <Badge variant="outline">The 21-day myth</Badge>
               </div>
               <p className="mt-4 flex items-baseline gap-3">
-                <span className="display text-[3.25rem] leading-none text-teal">
-                  66
+                {/* emerald — the growth layer's colour */}
+                <span className="display tabular text-[3.25rem] leading-none text-l4">
+                  <CountUp to={66} />
                 </span>
                 <span className="max-w-[24ch] text-sm leading-snug text-taupe">
                   days — the real median for a habit to become automatic
@@ -254,7 +287,8 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="slab p-6 lg:col-span-2">
+            <div className="slab relative overflow-hidden p-6 lg:col-span-2">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-l1" />
               <h3 className="display-sm text-lg text-ink">Free to start</h3>
               <p className="mt-3 text-sm leading-relaxed text-taupe">
                 The Habit Foundry is free forever, and every paid module shows
@@ -262,7 +296,8 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="slab p-6 lg:col-span-2">
+            <div className="slab relative overflow-hidden p-6 lg:col-span-2">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-l3" />
               <h3 className="display-sm text-lg text-ink">Private by design</h3>
               <p className="mt-3 text-sm leading-relaxed text-taupe">
                 Right now your data lives in your own browser — nothing leaves
@@ -270,7 +305,8 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="slab p-6 lg:col-span-2">
+            <div className="slab relative overflow-hidden p-6 lg:col-span-2">
+              <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-l2" />
               <h3 className="display-sm text-lg text-ink">
                 Meets your calendar
               </h3>
@@ -304,20 +340,30 @@ export default function LandingPage() {
                 <article
                   key={layer.id}
                   className={cn(
-                    "stack-step slab p-6 sm:p-7 lg:hover:-translate-y-0.5",
+                    "stack-step slab relative overflow-hidden p-6 sm:p-7 lg:hover:-translate-y-0.5",
                     STEP_IN[index],
                   )}
                 >
-                  <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-8">
+                  {/* A colour spine identifies the layer. */}
+                  <span
+                    aria-hidden
+                    className={cn("absolute inset-y-0 left-0 w-1.5", LAYER_SPINE[layer.id])}
+                  />
+                  <div className="grid gap-6 pl-3 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-8">
                     <div className="flex gap-4 sm:gap-5">
                       <span
                         aria-hidden
-                        className="stack-numeral shrink-0 text-[2.875rem] text-paper-deep"
+                        className={cn(
+                          "stack-numeral shrink-0 text-[2.875rem]",
+                          LAYER_TEXT[layer.id],
+                        )}
                       >
                         {String(layer.id).padStart(2, "0")}
                       </span>
                       <div>
-                        <p className="label-technical">{layer.name}</p>
+                        <p className={cn("label-technical", LAYER_TEXT[layer.id])}>
+                          {layer.name}
+                        </p>
                         <h3 className="display-sm mt-1.5 text-xl text-ink">
                           {outcome.tail.charAt(0).toUpperCase() +
                             outcome.tail.slice(1)}
@@ -333,7 +379,10 @@ export default function LandingPage() {
                         <li key={method.slug}>
                           <Link
                             href={`/methods/${method.slug}`}
-                            className="group flex h-full flex-col rounded-md bg-paper p-4 transition-colors hover:bg-paper-deep"
+                            className={cn(
+                              "group flex h-full flex-col rounded-md p-4 transition-colors",
+                              LAYER_TINT[layer.id],
+                            )}
                           >
                             <span className="flex items-start justify-between gap-2">
                               <span className="font-semibold leading-snug text-ink">
