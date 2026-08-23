@@ -1,13 +1,20 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { CtaBand } from "@/components/cta-band";
+import { LandingDemo } from "@/components/landing-demo";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { YearBar } from "@/components/year-bar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { currentYear, weekOfYear, weeksInYear } from "@/lib/dates";
-import { LAYERS, methodsByLayer, type Layer } from "@/lib/methods";
+import {
+  LAYERS,
+  METHODS,
+  methodsByLayer,
+  type Layer,
+  type SourceKind,
+} from "@/lib/methods";
 import { cn } from "@/lib/utils";
 
 /** The year bar reads from the clock, so don't serve a stale build for long. */
@@ -45,6 +52,66 @@ const STEP_IN = [
   "lg:ml-24",
 ] as const;
 
+const KIND_DOT: Record<SourceKind, string> = {
+  "peer-reviewed": "bg-turquoise",
+  book: "bg-violet",
+  practitioner: "bg-orange",
+};
+
+/** "Lally, P., van Jaarsveld… (2010). …" → { chip: "Lally et al. 2010" } */
+function sourceChips(): Array<{ chip: string; kind: SourceKind }> {
+  const seen = new Set<string>();
+  const chips: Array<{ chip: string; kind: SourceKind }> = [];
+  for (const method of METHODS) {
+    for (const source of method.sources) {
+      const year = /\((\d{4})\)/.exec(source.citation)?.[1];
+      const authorPart = source.citation.split("(")[0];
+      const surname = authorPart.split(",")[0].trim();
+      if (!year || !surname) continue;
+      const etAl =
+        authorPart.includes("&") || authorPart.split(",").length > 3
+          ? " et al."
+          : "";
+      const chip = `${surname}${etAl} ${year}`;
+      if (seen.has(chip)) continue;
+      seen.add(chip);
+      chips.push({ chip, kind: source.kind });
+    }
+  }
+  return chips;
+}
+
+function ChipRow({ hidden }: { hidden?: boolean }) {
+  return (
+    <div aria-hidden={hidden || undefined} className="flex shrink-0 gap-2.5">
+      {sourceChips().map(({ chip, kind }) => (
+        <span
+          key={chip}
+          className="flex items-center gap-2 whitespace-nowrap rounded-full bg-slab px-3.5 py-1.5 text-xs font-medium text-taupe shadow-[0_1px_2px_rgba(11,19,43,0.05)]"
+        >
+          <i aria-hidden className={cn("size-1.5 rounded-full", KIND_DOT[kind])} />
+          {chip}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+const STEPS: Array<{ title: string; body: string }> = [
+  {
+    title: "Pick your stack",
+    body: "Start with one method — most people begin with the free Habit Foundry or the Values sort. Activate more only when you want them.",
+  },
+  {
+    title: "Run the year",
+    body: "Each method gives you one honest moment per week: a habit check, a deep-work block, a plan that names its obstacle. Minutes, not evenings.",
+  },
+  {
+    title: "Review and carry forward",
+    body: "Each quarter, the review pulls a snapshot from every module you run — so next quarter starts from evidence, not from a blank page.",
+  },
+];
+
 export default function LandingPage() {
   const year = currentYear();
   const week = weekOfYear();
@@ -54,41 +121,28 @@ export default function LandingPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        {/* Hero — the thesis is the year itself, not an illustration of one. */}
-        <section className="blueprint-grid">
-          <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-20">
-            <p className="label-technical mb-6">Annual planning system</p>
-
-            <h1 className="display settle max-w-[16ch] text-[clamp(2.75rem,7.5vw,5.5rem)] text-ink">
-              Stop rebuilding your life system every January.
-            </h1>
-
-            <div className="mt-8 max-w-2xl">
-              <div className="prose-serif space-y-4 text-[1.0625rem] text-moss">
-                <p>
-                  A goals app you tried for a week. A habit tracker three
-                  phones ago. A planner you set up once, felt good about, and
-                  never opened again. Every year the same restart, and by
-                  spring you&rsquo;re back to managing tasks when what you
-                  wanted was to design a life.
-                </p>
-                <p>
-                  Blueprint is one system instead of five. Ten proven planning
-                  methods across five layers — from setting your direction to
-                  closing the loop at year&rsquo;s end — and you pick the ones
-                  that fit. Nothing forces you into a single philosophy. Every
-                  method names the research or the book behind it, and says
-                  plainly where the evidence is thinner than the hype. Your
-                  whole year, in one place, built to actually hold.
-                </p>
-              </div>
+        {/* ---- Hero: the claim on the left, the product on the right ---- */}
+        <section className="hero-mesh">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 lg:pb-24">
+            <div>
+              <p className="label-technical mb-5">Annual planning system</p>
+              <h1 className="display settle text-[clamp(2.5rem,5.5vw,4.25rem)] text-ink">
+                Stop rebuilding your life system every January.
+              </h1>
+              <p className="prose-serif mt-6 max-w-xl text-[1.0625rem] text-taupe">
+                A goals app you tried for a week. A habit tracker three phones
+                ago. A planner you set up once, felt good about, and never
+                opened again. Every year the same restart, and by spring
+                you&rsquo;re back to managing tasks when what you wanted was to
+                design a life.
+              </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/app/dashboard"
                   className={cn(buttonVariants({ variant: "accent", size: "lg" }))}
                 >
-                  Start your year
+                  Start your year — free
                   <ArrowRight aria-hidden />
                 </Link>
                 <Link
@@ -98,26 +152,149 @@ export default function LandingPage() {
                   Read the methods &amp; sources
                 </Link>
               </div>
+              <p className="mt-4 text-sm text-taupe">
+                No account needed · nothing to install · every method cites its
+                sources
+              </p>
             </div>
 
-            {/* The plinth the hero stands on: this year, actually measured. */}
-            <div className="slab mt-10 p-6 sm:p-8">
-              <YearBar year={year} week={week} weeks={weeks} />
+            <div className="settle">
+              <LandingDemo year={year} week={week} weeks={weeks} />
             </div>
           </div>
         </section>
 
-        {/* The stack — five courses, each stepping in on the one below it. */}
-        <section className="mx-auto max-w-6xl px-4 pb-8 pt-4 sm:px-6 sm:pt-10">
-          <p className="label-technical mb-3">The framework</p>
-          <h2 className="display-sm max-w-[20ch] text-[clamp(1.75rem,4vw,2.75rem)] text-ink">
-            Five layers. Ten methods. You build the stack.
-          </h2>
-          <p className="prose-serif mt-4 max-w-2xl text-[1.0625rem] text-moss">
-            A full year needs more than a to-do list. Blueprint breaks the work
-            into five questions, and gives you proven methods to answer each
-            one. Run all ten, or three — the system holds either way.
-          </p>
+        {/* ---- The receipts: every source, scrolling past ---- */}
+        <section className="border-y border-border bg-slab/60 py-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <p className="label-technical">
+                Built on research you can check
+              </p>
+              <p className="flex flex-wrap gap-x-4 text-[0.6875rem] text-taupe-faint">
+                <span className="flex items-center gap-1.5">
+                  <i aria-hidden className="size-1.5 rounded-full bg-turquoise" />
+                  peer-reviewed
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <i aria-hidden className="size-1.5 rounded-full bg-violet" />
+                  book
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <i aria-hidden className="size-1.5 rounded-full bg-orange" />
+                  practitioner
+                </span>
+              </p>
+            </div>
+          </div>
+          <div className="marquee mt-5">
+            <div className="marquee-track">
+              <ChipRow />
+              <ChipRow hidden />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- Why this one holds ---- */}
+        <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+          <div className="max-w-3xl">
+            <p className="label-technical mb-3">Why this one holds</p>
+            <h2 className="display-sm text-[clamp(1.75rem,4vw,2.5rem)] text-ink">
+              One system instead of five.
+            </h2>
+            <p className="prose-serif mt-4 text-[1.0625rem] text-taupe">
+              Ten proven planning methods across five layers — from setting
+              your direction to closing the loop at year&rsquo;s end — and you
+              pick the ones that fit. Nothing forces you into a single
+              philosophy. Every method names the research or the book behind
+              it, and says plainly where the evidence is thinner than the hype.
+              Your whole year, in one place, built to actually hold.
+            </p>
+          </div>
+
+          {/* Bento of honest differentiators */}
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            <div className="slab p-6 sm:col-span-2 lg:col-span-3">
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="display-sm text-lg text-ink">
+                  Honest about the limits
+                </h3>
+                <Badge variant="outline">The 21-day myth</Badge>
+              </div>
+              <p className="mt-4 flex items-baseline gap-3">
+                <span className="display text-[3.25rem] leading-none text-teal">
+                  66
+                </span>
+                <span className="max-w-[24ch] text-sm leading-snug text-taupe">
+                  days — the real median for a habit to become automatic
+                  (range 18–254, Lally et al. 2010)
+                </span>
+              </p>
+              <p className="prose-serif mt-4 text-[0.9375rem] text-taupe">
+                Where the science is thinner than the hype — the 21-day rule,
+                the 10,000-hour rule, gratitude effect sizes — Blueprint says
+                so, on the page, next to the tool.
+              </p>
+            </div>
+
+            <div className="slab p-6 lg:col-span-3">
+              <h3 className="display-sm text-lg text-ink">Sources, not slogans</h3>
+              <p className="prose-serif mt-3 text-[0.9375rem] text-taupe">
+                Every method names its research — Locke &amp; Latham on goals,
+                Oettingen on mental contrasting, Lally on habit formation.
+                Author, year, journal. Never &ldquo;studies show.&rdquo; Books
+                are labeled as books, then the research they draw on is cited
+                separately.
+              </p>
+              <Link
+                href="/methods"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+              >
+                Check our work <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
+
+            <div className="slab p-6 lg:col-span-2">
+              <h3 className="display-sm text-lg text-ink">Free to start</h3>
+              <p className="mt-3 text-sm leading-relaxed text-taupe">
+                The Habit Foundry is free forever, and every paid module shows
+                its real interface with sample data before any paywall.
+              </p>
+            </div>
+
+            <div className="slab p-6 lg:col-span-2">
+              <h3 className="display-sm text-lg text-ink">Private by design</h3>
+              <p className="mt-3 text-sm leading-relaxed text-taupe">
+                Right now your data lives in your own browser — nothing leaves
+                your machine until accounts and sync arrive.
+              </p>
+            </div>
+
+            <div className="slab p-6 lg:col-span-2">
+              <h3 className="display-sm text-lg text-ink">
+                Meets your calendar
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-taupe">
+                Misogi dates, adventures, and review sessions export as .ics
+                events — the plan lands where your week actually happens.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---- The stack: five layers, the full catalog ---- */}
+        <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-20">
+          <div>
+            <p className="label-technical mb-3">The framework</p>
+            <h2 className="display-sm max-w-[20ch] text-[clamp(1.75rem,4vw,2.5rem)] text-ink">
+              Five layers. Ten methods. You build the stack.
+            </h2>
+            <p className="prose-serif mt-4 max-w-2xl text-[1.0625rem] text-taupe">
+              A full year needs more than a to-do list. Blueprint breaks the
+              work into five questions, and gives you proven methods to answer
+              each one. Run all ten, or three — the system holds either way.
+            </p>
+          </div>
 
           <div className="mt-12 flex flex-col gap-4">
             {LAYERS.map((layer, index) => {
@@ -135,18 +312,17 @@ export default function LandingPage() {
                     <div className="flex gap-4 sm:gap-5">
                       <span
                         aria-hidden
-                        className="stack-numeral shrink-0 text-[2.875rem] text-field-deep"
+                        className="stack-numeral shrink-0 text-[2.875rem] text-paper-deep"
                       >
                         {String(layer.id).padStart(2, "0")}
                       </span>
                       <div>
                         <p className="label-technical">{layer.name}</p>
-                        {/* The promise leads; the layer's name is just its address. */}
                         <h3 className="display-sm mt-1.5 text-xl text-ink">
                           {outcome.tail.charAt(0).toUpperCase() +
                             outcome.tail.slice(1)}
                         </h3>
-                        <p className="prose-serif mt-3 text-[0.9375rem] text-moss">
+                        <p className="prose-serif mt-3 text-[0.9375rem] text-taupe">
                           {outcome.body}
                         </p>
                       </div>
@@ -157,7 +333,7 @@ export default function LandingPage() {
                         <li key={method.slug}>
                           <Link
                             href={`/methods/${method.slug}`}
-                            className="group flex h-full flex-col rounded-md bg-field p-4 transition-colors hover:bg-field-deep"
+                            className="group flex h-full flex-col rounded-md bg-paper p-4 transition-colors hover:bg-paper-deep"
                           >
                             <span className="flex items-start justify-between gap-2">
                               <span className="font-semibold leading-snug text-ink">
@@ -169,7 +345,7 @@ export default function LandingPage() {
                                 </Badge>
                               )}
                             </span>
-                            <span className="mt-1.5 text-sm leading-snug text-moss">
+                            <span className="mt-1.5 text-sm leading-snug text-taupe">
                               {method.tagline}
                             </span>
                           </Link>
@@ -183,41 +359,34 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Evidence — the reason to trust any of the above. */}
+        {/* ---- How it works: a real sequence, numbered honestly ---- */}
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="label-technical mb-6">Why you can check our work</p>
-          <div className="grid gap-4 md:grid-cols-3">
-            <div className="slab p-6">
-              <h3 className="display-sm text-lg text-ink">Sources, not slogans</h3>
-              <p className="prose-serif mt-3 text-[0.9375rem] text-moss">
-                Every method names its research — Locke &amp; Latham on goals,
-                Oettingen on mental contrasting, Lally on how habits actually
-                form. Author, year, journal. Never &ldquo;studies show.&rdquo;
-              </p>
-            </div>
-            <div className="slab p-6">
-              <h3 className="display-sm text-lg text-ink">
-                Honest about the limits
-              </h3>
-              <p className="prose-serif mt-3 text-[0.9375rem] text-moss">
-                The 21-day habit rule is a myth (the real median is 66 days).
-                The 10,000-hour rule is a simplification its own researcher
-                disputed. Where the science is thinner than the hype, Blueprint
-                says so.
-              </p>
-            </div>
-            <div className="slab p-6">
-              <h3 className="display-sm text-lg text-ink">
-                Books labeled as books
-              </h3>
-              <p className="prose-serif mt-3 text-[0.9375rem] text-moss">
-                Deep Work, The Comfort Crisis, and Designing Your Life are
-                practitioner frameworks, not peer-reviewed findings. We cite the
-                book, then separately cite the research it draws on.
-              </p>
-            </div>
+          <div>
+            <p className="label-technical mb-3">How it works</p>
+            <h2 className="display-sm text-[clamp(1.75rem,4vw,2.5rem)] text-ink">
+              Three moves, repeated for a year.
+            </h2>
           </div>
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="slab relative p-6 pt-14">
+                <span
+                  aria-hidden
+                  className="stack-numeral absolute right-5 top-4 text-[2.5rem] text-paper-deep"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="display-sm text-lg text-ink">{step.title}</h3>
+                <p className="prose-serif mt-3 text-[0.9375rem] text-taupe">
+                  {step.body}
+                </p>
+              </li>
+            ))}
+          </ol>
         </section>
+
+        <CtaBand />
+        <div className="pb-4" />
       </main>
       <SiteFooter />
     </>

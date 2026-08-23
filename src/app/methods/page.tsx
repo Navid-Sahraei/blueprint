@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CtaBand } from "@/components/cta-band";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
@@ -82,6 +83,10 @@ export default function MethodsPage() {
             </section>
           ))}
         </div>
+        <div className="pt-8">
+          <CtaBand />
+        </div>
+        <div className="pb-4" />
       </main>
       <SiteFooter />
     </>

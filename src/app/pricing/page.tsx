@@ -30,6 +30,29 @@ const PRO_FEATURES = [
   "Unlimited historical years and archives",
 ];
 
+const FAQ: Array<{ q: string; a: string }> = [
+  {
+    q: "Do I need a credit card to start?",
+    a: "No. You can use Blueprint today without an account — open the dashboard, activate a method, and your work saves in your browser. Nothing to install, nothing to enter.",
+  },
+  {
+    q: "What exactly is free?",
+    a: "The Habit Foundry — the full module, forever. Every other module shows you its real interface with sample data before any paywall, so you know precisely what you'd be paying for.",
+  },
+  {
+    q: "Why is there no monthly plan?",
+    a: "Blueprint is a system for planning a year, and the pricing follows its own logic: one annual plan, billed once, cancel anytime before renewal. A year-design system that bills like a gym membership would be arguing against itself.",
+  },
+  {
+    q: "Where does my data live?",
+    a: "Right now, in your own browser — local-first, nothing leaves your machine. Accounts and cross-device sync are on the roadmap; until then, your plans are as private as your hard drive.",
+  },
+  {
+    q: "Is this actually backed by research?",
+    a: "Every method page cites its sources by author, year, and journal — and says where the evidence is thinner than the hype (the 21-day habit myth, the 10,000-hour rule). Books are labeled as books, never passed off as studies. Check our work on the Methods page.",
+  },
+];
+
 export default function PricingPage() {
   return (
     <>
@@ -136,6 +159,30 @@ export default function PricingPage() {
               .
             </p>
           </div>
+
+          {/* FAQ — native <details>, no JS. Answer the objection before it
+              becomes a closed tab. */}
+          <section className="mt-16 max-w-3xl">
+            <h2 className="display-sm text-2xl text-ink">Common questions</h2>
+            <div className="mt-6 space-y-3">
+              {FAQ.map(({ q, a }) => (
+                <details key={q} className="faq-item slab px-6 py-4">
+                  <summary className="flex items-center justify-between gap-4 text-[0.9375rem] font-semibold text-ink">
+                    {q}
+                    <span
+                      aria-hidden
+                      className="faq-chevron shrink-0 text-xl leading-none text-accent"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="prose-serif pb-1 pt-3 text-[0.9375rem] text-taupe">
+                    {a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
       <SiteFooter />

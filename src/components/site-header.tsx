@@ -44,7 +44,7 @@ export function SiteHeader() {
               "ml-1 hidden sm:inline-flex",
             )}
           >
-            Start your year
+            Start free
           </Link>
         </nav>
       </div>
