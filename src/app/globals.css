@@ -1,36 +1,51 @@
 @import "tailwindcss";
 
 /*
-  Blueprint v4 design tokens — identity: EDITORIAL / "The Almanac".
+  Blueprint v5 design tokens — palette: "Planify" (client-supplied).
 
-  v3 was "load-bearing": sage ground, heavy expanded grotesque, hi-vis yellow.
-  v4 keeps that structure — slabs on coloured ground, the year bar, the stepped
-  stack — but re-skins it as a warm printed almanac: an ivory page, a
-  high-contrast Fraunces serif carrying the voice, a humanist grotesque running
-  the interface, and a single raspberry accent. The dark surfaces are oxblood,
-  not black, so the whole thing reads as ink-on-good-paper rather than SaaS.
+  Same structure as v3/v4 (slabs, the year bar, the stepped stack, the
+  dashboard bands) and the same type system (Fraunces voice + Hanken
+  interface). What changes is the colour: a cool teal-and-navy system on a
+  near-white ground, with a warm-accent family (mint, sunshine, orange,
+  violet, coral) held in reserve for semantic and decorative use.
+
+  Because the ground is near-white, slabs no longer separate by ground colour
+  alone — they carry a soft shadow, the way the source mockup's cards do.
 */
 :root {
-  /* Core palette */
-  --paper: #f6efe4; /* warm ivory — page ground */
-  --paper-deep: #ebe0d0; /* ground one step down (wells, tracks, chips) */
-  --slab: #fffdf8; /* raised mass — cards, panels */
-  --oxblood: #2a1a1f; /* deep warm plum — heavy mass, dark surfaces */
-  --oxblood-lift: #3c272d; /* oxblood hover */
-  --ink: #241b1c; /* warm plum-black type */
-  --taupe: #6a5b54; /* secondary type on light */
-  --taupe-faint: #9a897d; /* tertiary type, placeholders */
+  /* Supplied palette — raw swatches */
+  --navy: #0b132b; /* Deep Navy */
+  --ocean: #1d3557; /* Ocean Blue */
+  --teal: #006d77; /* Teal */
+  --turquoise: #00b4a6; /* Turquoise */
+  --mint: #a8e6cf; /* Mint */
+  --sunshine: #ffd166; /* Sunshine */
+  --orange: #ff8c42; /* Orange */
+  --violet: #7c5cfc; /* Violet */
+  --coral: #ff6b7d; /* Coral */
+  --graylight: #f5f7fa; /* Light Gray */
 
-  /* The one accent — raspberry. Deep enough to carry white type on fills and
-     to read as text on the ivory ground at large/bold sizes. */
-  --accent: #c23a5e;
-  --accent-deep: #a72d4d; /* accent hover */
-  --accent-bright: #e0577b; /* pure-colour markers/underlines (no text on them) */
+  /* Roles derived from the palette */
+  --paper: #f5f7fa; /* page ground */
+  --paper-deep: #e6ecf3; /* ground one step down (wells, tracks, chips) */
+  --slab: #ffffff; /* raised cards/panels */
+  --ink: #0b132b; /* deep-navy type */
+  --taupe: #51617a; /* slate secondary type */
+  --taupe-faint: #8592a6; /* tertiary type, placeholders */
 
-  --alarm: #b23a2f; /* the single alarm colour, distinct from the accent */
+  /* The primary accent is teal; turquoise is its bright, no-text marker. */
+  --accent: #006d77;
+  --accent-deep: #00565e; /* accent hover */
+  --accent-bright: #00b4a6; /* markers / on-dark accents (no small text) */
 
-  /* Structural */
-  --hairline: rgba(36, 27, 28, 0.14);
+  --alarm: #c6303c; /* AA-capable member of the coral family, for destructive */
+
+  --hairline: rgba(11, 19, 43, 0.12);
+  --mass-fg: #eaf0f6; /* light cool type on navy surfaces */
+
+  /* Soft elevation for cards on the near-white ground. */
+  --shadow-slab: 0 1px 2px rgba(11, 19, 43, 0.04), 0 8px 24px rgba(11, 19, 43, 0.06);
+  --shadow-mass: 0 10px 30px rgba(11, 19, 43, 0.18);
 
   /* Semantic (shadcn-compatible) */
   --background: var(--paper);
@@ -39,18 +54,18 @@
   --card-foreground: var(--ink);
   --popover: var(--slab);
   --popover-foreground: var(--ink);
-  --primary: var(--oxblood);
-  --primary-foreground: #f6ece6;
-  --secondary: rgba(36, 27, 28, 0.06);
-  --secondary-foreground: var(--oxblood);
-  --muted: rgba(36, 27, 28, 0.04);
+  --primary: var(--navy);
+  --primary-foreground: var(--mass-fg);
+  --secondary: rgba(11, 19, 43, 0.05);
+  --secondary-foreground: var(--navy);
+  --muted: rgba(11, 19, 43, 0.035);
   --muted-foreground: var(--taupe);
   --accent-token: var(--accent);
-  --accent-foreground: #fffdf8;
+  --accent-foreground: #ffffff;
   --destructive: var(--alarm);
-  --destructive-foreground: #fdf5f4;
+  --destructive-foreground: #ffffff;
   --border: var(--hairline);
-  --input: rgba(36, 27, 28, 0.18);
+  --input: rgba(11, 19, 43, 0.16);
   --ring: var(--accent);
   --radius: 1rem;
 }
@@ -76,38 +91,51 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* v4 names */
+  /* Palette, named */
+  --color-navy: var(--navy);
+  --color-ocean: var(--ocean);
+  --color-teal: var(--teal);
+  --color-turquoise: var(--turquoise);
+  --color-mint: var(--mint);
+  --color-sunshine: var(--sunshine);
+  --color-orange: var(--orange);
+  --color-violet: var(--violet);
+  --color-coral: var(--coral);
+  --color-graylight: var(--graylight);
+
+  /* Roles */
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
   --color-slab: var(--slab);
-  --color-oxblood: var(--oxblood);
-  --color-oxblood-lift: var(--oxblood-lift);
   --color-ink: var(--ink);
   --color-taupe: var(--taupe);
   --color-taupe-faint: var(--taupe-faint);
-  --color-raspberry: var(--accent);
-  --color-raspberry-deep: var(--accent-deep);
-  --color-raspberry-bright: var(--accent-bright);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-deep: var(--accent-deep);
 
-  /* Aliases so v2/v3 module code keeps resolving without edits. The old
-     "hivis"/"bedrock"/"field" names now point at the editorial palette; every
-     `bg-hivis` becomes a raspberry marker, every `bg-bedrock` becomes oxblood. */
-  --color-hivis: var(--accent-bright);
-  --color-hivis-deep: var(--accent-deep);
-  --color-bedrock: var(--oxblood);
-  --color-bedrock-lift: var(--oxblood-lift);
+  /* Aliases so all v2–v4 module class names re-skin with no per-file edits.
+     bedrock/oxblood -> navy, field -> paper, hivis -> turquoise marker,
+     moss -> taupe, raspberry -> teal family. */
+  --color-oxblood: var(--navy);
+  --color-oxblood-lift: var(--ocean);
+  --color-bedrock: var(--navy);
+  --color-bedrock-lift: var(--ocean);
   --color-field: var(--paper);
   --color-field-deep: var(--paper-deep);
-  --color-blueprint: var(--oxblood);
-  --color-blueprint-deep: var(--oxblood-lift);
+  --color-hivis: var(--turquoise);
+  --color-hivis-deep: var(--accent-deep);
+  --color-raspberry: var(--teal);
+  --color-raspberry-deep: var(--accent-deep);
+  --color-raspberry-bright: var(--turquoise);
+  --color-blueprint: var(--navy);
+  --color-blueprint-deep: var(--ocean);
   --color-paper-raised: var(--slab);
   --color-graphite: var(--ink);
   --color-moss: var(--taupe);
   --color-moss-faint: var(--taupe-faint);
   --color-dimension: var(--taupe-faint);
 
-  /* Fraunces carries the voice (headlines + the argument prose); Hanken
-     Grotesk runs the interface. No third family, no mono. */
+  /* Fraunces carries the voice; Hanken Grotesk runs the interface. */
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-mono: "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
@@ -128,7 +156,6 @@ body {
 
 /* ---------- Type roles ---------- */
 
-/* Display: high-contrast Fraunces at its display optical size. The voice. */
 .display {
   font-family: var(--font-serif);
   font-variation-settings: "opsz" 144, "wght" 580, "SOFT" 0, "WONK" 0;
@@ -143,15 +170,12 @@ body {
   line-height: 1.08;
 }
 
-/* The argument: long-form method copy, citations, quotes. Fraunces at a text
-   optical size, lightened, with a little SOFT to warm the terminals. */
 .prose-serif {
   font-family: var(--font-serif);
   font-variation-settings: "opsz" 26, "wght" 380, "SOFT" 40, "WONK" 0;
   line-height: 1.6;
 }
 
-/* Compact uppercase eyebrow, set in the grotesque. */
 .label-technical {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
@@ -161,7 +185,6 @@ body {
   color: var(--taupe);
 }
 
-/* Numbers and dates. */
 .measure {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -170,33 +193,35 @@ body {
 
 /* ---------- Surfaces ---------- */
 
-/* A slab: raised mass. No border, no shadow — the ground colour separates it. */
+/* A slab: a raised card. On the near-white ground it lifts with a soft
+   shadow rather than a ground-colour contrast. */
 .slab {
   background: var(--slab);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-slab);
 }
 
-/* Heavy mass — inverted oxblood surface. */
+/* Heavy mass — inverted deep-navy surface, like the mockup's sidebar. */
 .mass {
-  background: var(--oxblood);
-  color: #f6ece6;
+  background: var(--navy);
+  color: var(--mass-fg);
   border-radius: var(--radius);
+  box-shadow: var(--shadow-mass);
 }
 .mass :focus-visible {
-  outline-color: var(--accent-bright);
+  outline-color: var(--turquoise);
 }
 
-/* v2/v3 held these; kept as no-ops so old class names stay coherent. */
 .corner-marks {
   position: relative;
 }
 
-/* A faint warm wash gives depth at the top of hero/section grounds. */
+/* Hero/section wash: a whisper of mint→turquoise at the top of the ground. */
 .blueprint-grid {
   background-image: linear-gradient(
     to bottom,
-    rgba(255, 253, 248, 0.6),
-    rgba(255, 253, 248, 0) 320px
+    rgba(168, 230, 207, 0.28),
+    rgba(168, 230, 207, 0) 340px
   );
 }
 
@@ -206,9 +231,8 @@ body {
   border-radius: var(--radius);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 220ms ease;
+    box-shadow 220ms ease;
 }
-/* Stack numerals are Fraunces display figures cut into the slab as mass. */
 .stack-numeral {
   font-family: var(--font-serif);
   font-variation-settings: "opsz" 144, "wght" 460, "SOFT" 0, "WONK" 0;
@@ -279,7 +303,7 @@ input[type="range"] {
 }
 
 ::selection {
-  background: rgba(194, 58, 94, 0.2);
+  background: rgba(0, 180, 166, 0.24);
   color: var(--ink);
 }
 

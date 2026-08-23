@@ -33,10 +33,10 @@ export function YearBar({
     { label: "Q4", start: 40, end: weeks },
   ];
 
-  const spent = tone === "mass" ? "bg-[#f6ece6]/70" : "bg-bedrock";
-  const left = tone === "mass" ? "bg-[#f6ece6]/18" : "bg-field-deep";
-  const quiet = tone === "mass" ? "text-[#f6ece6]/45" : "text-moss";
-  const loud = tone === "mass" ? "text-[#f6ece6]" : "text-ink";
+  const spent = tone === "mass" ? "bg-[#eaf0f6]/70" : "bg-bedrock";
+  const left = tone === "mass" ? "bg-[#eaf0f6]/18" : "bg-field-deep";
+  const quiet = tone === "mass" ? "text-[#eaf0f6]/45" : "text-moss";
+  const loud = tone === "mass" ? "text-[#eaf0f6]" : "text-ink";
 
   const remaining = Math.max(0, weeks - week);
 

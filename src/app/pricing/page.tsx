@@ -77,26 +77,26 @@ export default function PricingPage() {
             {/* Pro — the heavier structure, so it is built out of heavier stuff. */}
             <div className="mass p-7 sm:p-8">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-[#f2f4ef]/60 [font-stretch:88%]">
+                <p className="text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-[#eaf0f6]/60 [font-stretch:88%]">
                   Blueprint Pro
                 </p>
                 <Badge variant="accent">Full system</Badge>
               </div>
 
-              <p className="display mt-5 text-[3.5rem] text-[#f2f4ef]">
+              <p className="display mt-5 text-[3.5rem] text-[#eaf0f6]">
                 $79
-                <span className="align-baseline text-lg font-medium tracking-normal text-[#f2f4ef]/60 [font-stretch:100%]">
+                <span className="align-baseline text-lg font-medium tracking-normal text-[#eaf0f6]/60 [font-stretch:100%]">
                   /year
                 </span>
               </p>
-              <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#f2f4ef]/70">
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#eaf0f6]/70">
                 One annual plan — no monthly option. Blueprint is a system for
                 planning a year; the pricing follows its own logic.
               </p>
 
               <ul className="mt-8 space-y-3">
                 {PRO_FEATURES.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-sm text-[#f2f4ef]">
+                  <li key={feature} className="flex gap-3 text-sm text-[#eaf0f6]">
                     <Check className="mt-0.5 size-4 shrink-0 text-accent-bright" aria-hidden />
                     <span className="leading-snug">{feature}</span>
                   </li>

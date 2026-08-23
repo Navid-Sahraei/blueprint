@@ -41,7 +41,7 @@ export function AppNav() {
             className={cn(
               "shrink-0 rounded-full px-3 py-1.5 transition-colors",
               active
-                ? "bg-bedrock font-medium text-[#f2f4ef]"
+                ? "bg-accent font-medium text-white"
                 : "text-moss hover:bg-secondary hover:text-ink",
             )}
           >

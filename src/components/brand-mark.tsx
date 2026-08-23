@@ -22,7 +22,7 @@ export function BrandMark({
     >
       <rect x="2" y="19" width="24" height="5" rx="1.6" fill="currentColor" />
       <rect x="5.5" y="11.5" width="17" height="5" rx="1.6" fill="currentColor" />
-      <rect x="9" y="4" width="10" height="5" rx="1.6" fill="var(--accent)" />
+      <rect x="9" y="4" width="10" height="5" rx="1.6" fill="var(--turquoise)" />
     </svg>
   );
 }
